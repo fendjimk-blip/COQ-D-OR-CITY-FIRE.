@@ -29,7 +29,7 @@ button,input,select{font:inherit;color:inherit}
   overflow-y:auto;touch-action:pan-y}
 .screen.on{display:flex}
 #s-home{background:linear-gradient(180deg,var(--night) 0%,#3a2a6b 55%,var(--sun) 100%);touch-action:none}
-#s-play,#s-profile,#s-settings,#s-online,#s-local,#s-room,#s-clan{background:linear-gradient(180deg,var(--night),var(--deep))}
+#s-play,#s-profile,#s-settings,#s-online,#s-local,#s-room,#s-none{background:linear-gradient(180deg,var(--night),var(--deep))}
 .sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:52%;pointer-events:none}
 .home-inner{position:relative;margin:auto;width:100%;max-width:900px;display:flex;align-items:center;justify-content:center;gap:6vw;z-index:1;padding-bottom:10vh}
 
@@ -115,6 +115,17 @@ button,input,select{font:inherit;color:inherit}
 .panel input{user-select:text}
 #olMsg{grid-column:1/-1;margin:0;color:var(--gold)}
 #rmCode{margin-left:auto;font-size:20px;letter-spacing:2px}
+#s-home{background:linear-gradient(180deg,#1a0b2e 0%,#5b1a6b 36%,#ff3d7f 68%,#ff9a3d 100%)}
+.logo .l1{font-family:Impact,"Arial Black",Haettenschweiler,sans-serif;font-weight:900;font-style:italic;letter-spacing:1px;line-height:.92;
+  background:linear-gradient(180deg,#fff3b0 0%,#ffb703 42%,#ff3d7f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:2px #1a0b2e;text-shadow:none;filter:drop-shadow(4px 4px 0 #1a0b2e) drop-shadow(0 0 16px rgba(255,61,127,.6))}
+.logo .l2{background:linear-gradient(90deg,#ff3d7f,#ff7a2f);color:#fff;border:3px solid #fff6e0;border-radius:4px;letter-spacing:6px;font-weight:900;
+  transform:skew(-8deg);box-shadow:4px 4px 0 #1a0b2e,0 0 18px rgba(255,122,47,.6);text-shadow:2px 2px 0 #1a0b2e}
+.grp{grid-column:1/-1}.grp label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+.sws{display:flex;flex-wrap:wrap;gap:8px}
+.swb{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,246,224,.35);cursor:pointer;padding:0}
+.swb.t{width:auto;min-height:38px;padding:0 12px;border-radius:12px;background:rgba(255,246,224,.08);font-weight:700;font-size:13px}
+.swb.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -126,20 +137,13 @@ button,input,select{font:inherit;color:inherit}
   <!-- ===== ÉCRAN : ACCUEIL ===== -->
   <section class="screen on" id="s-home">
     <svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="300" cy="70" r="58" fill="#f6b800" opacity=".9"/>
-      <g>
-        <rect x="0" y="110" width="44" height="90" fill="#d21034"/><rect x="0" y="100" width="44" height="12" fill="#6b0a1d"/>
-        <rect x="44" y="130" width="38" height="70" fill="#12a39a"/><rect x="44" y="122" width="38" height="10" fill="#0a5f5a"/>
-        <rect x="82" y="95" width="46" height="105" fill="#f6b800"/><rect x="82" y="85" width="46" height="12" fill="#a87d00"/>
-        <rect x="128" y="125" width="40" height="75" fill="#3b5bdb"/><rect x="128" y="117" width="40" height="10" fill="#22358a"/>
-        <rect x="168" y="105" width="44" height="95" fill="#ff7a2f"/><rect x="168" y="95" width="44" height="12" fill="#a8480f"/>
-        <rect x="212" y="135" width="36" height="65" fill="#d21034"/><rect x="212" y="127" width="36" height="10" fill="#6b0a1d"/>
-        <rect x="248" y="100" width="46" height="100" fill="#12a39a"/><rect x="248" y="90" width="46" height="12" fill="#0a5f5a"/>
-        <rect x="294" y="128" width="40" height="72" fill="#f6b800"/><rect x="294" y="120" width="40" height="10" fill="#a87d00"/>
-        <rect x="334" y="108" width="36" height="92" fill="#3b5bdb"/><rect x="334" y="98" width="36" height="12" fill="#22358a"/>
-        <rect x="370" y="120" width="30" height="80" fill="#ff7a2f"/><rect x="370" y="112" width="30" height="10" fill="#a8480f"/>
-      </g>
-      <rect x="0" y="190" width="400" height="10" fill="#06112b"/>
+      <defs><pattern id="wn" width="9" height="11" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#ffd166"/></pattern>
+        <g id="bl"><rect x="0" y="120" width="34" height="80"/><rect x="30" y="90" width="28" height="110"/><rect x="58" y="130" width="40" height="70"/><rect x="98" y="70" width="30" height="130"/><rect x="128" y="110" width="36" height="90"/><rect x="164" y="84" width="26" height="116"/><rect x="190" y="124" width="42" height="76"/><rect x="232" y="98" width="30" height="102"/><rect x="262" y="132" width="38" height="68"/><rect x="300" y="80" width="28" height="120"/><rect x="328" y="116" width="40" height="84"/><rect x="368" y="100" width="32" height="100"/></g></defs>
+      <circle cx="300" cy="62" r="54" fill="#ffd166"/><g fill="#ff3d7f" opacity=".9"><rect x="240" y="54" width="120" height="4"/><rect x="240" y="66" width="120" height="5"/><rect x="240" y="80" width="120" height="7"/></g>
+      <use href="#bl" fill="#1a0b2e"/><use href="#bl" fill="url(#wn)" opacity=".85"/>
+      <g stroke="#0d0518" stroke-width="4" fill="none"><path d="M22 200Q28 150 20 116"/><path d="M382 200Q376 150 384 120"/></g>
+      <g fill="#0d0518"><ellipse cx="10" cy="116" rx="16" ry="4" transform="rotate(-25 10 116)"/><ellipse cx="30" cy="114" rx="16" ry="4" transform="rotate(25 30 114)"/><ellipse cx="20" cy="110" rx="14" ry="4" transform="rotate(-80 20 110)"/>
+        <ellipse cx="372" cy="120" rx="16" ry="4" transform="rotate(25 372 120)"/><ellipse cx="392" cy="118" rx="16" ry="4" transform="rotate(-25 392 118)"/><ellipse cx="384" cy="114" rx="14" ry="4" transform="rotate(80 384 114)"/><rect y="190" width="400" height="10"/></g>
     </svg>
     <div class="home-inner">
       <h1 class="logo"><span class="l1">Coq d’Or</span><span class="l2">City Fire</span></h1>
@@ -148,7 +152,7 @@ button,input,select{font:inherit;color:inherit}
         <button class="btn" data-go="profile" data-i18n="profile"></button>
         <button class="btn" data-go="settings" data-i18n="settings"></button>
       </nav>
-      <p class="ver">v1.0 — <span data-i18n="offlineReady"></span></p>
+      <p class="ver">v1.1 — <span data-i18n="offlineReady"></span></p>
     </div>
   </section>
 
@@ -159,7 +163,6 @@ button,input,select{font:inherit;color:inherit}
       <button class="card" data-action="solo"><span class="ico">🎯</span><span class="txt"><b data-i18n="solo"></b><small data-i18n="soloDesc"></small></span><span class="badge" data-i18n="testArena"></span></button>
       <button class="card" data-go="local"><span class="ico">📶</span><span class="txt"><b data-i18n="local"></b><small data-i18n="localDesc"></small></span></button>
       <button class="card" data-go="online"><span class="ico">🌍</span><span class="txt"><b data-i18n="online"></b><small data-i18n="onlineDesc"></small></span></button>
-      <button class="card" data-go="clan"><span class="ico">🛡️</span><span class="txt"><b data-i18n="clan"></b><small data-i18n="clanDesc"></small></span></button>
     </div>
   </section>
 
@@ -176,7 +179,6 @@ button,input,select{font:inherit;color:inherit}
         <div><b id="stL">0</b><small data-i18n="losses"></small></div></div></div>
       <div class="panel row"><span data-i18n="friends"></span><b id="stF">0</b></div>
       <div class="panel wide"><div class="row"><input id="inFr" type="text" maxlength="10" placeholder="CDC-XXXXXX" autocomplete="off"><button class="btn" id="btnFr" data-i18n="addFriend"></button></div><div id="frList"></div></div>
-      <div class="panel row"><span data-i18n="clan"></span><b id="stC"></b></div>
     </div>
   </section>
 
@@ -227,19 +229,13 @@ button,input,select{font:inherit;color:inherit}
     <div class="panel"><button class="btn" id="btnRmChar" data-i18n="change"></button><button class="btn gold" id="btnRmReady" data-i18n="ready"></button><button class="btn gold" id="btnRmStart" data-i18n="start"></button><button class="btn danger" id="btnRmLeave" data-i18n="leave"></button></div>
   </div></section>
 
-  <!-- ===== ÉCRAN : CLAN ===== -->
-  <section class="screen" id="s-clan"><div class="wrap">
-    <div class="bar"><button class="back" data-go="play" aria-label="Back">←</button><h2 data-i18n="clan"></h2></div>
-    <div id="clanBody" class="grid2"></div>
-  </div></section>
-
   <!-- ===== ÉCRAN : PRÉPARATION (personnage, arme, carte, mode) ===== -->
   <section class="screen" id="s-loadout">
     <div class="bar"><button class="back" data-go="play" aria-label="Back">←</button><h2 data-i18n="loadout"></h2><button class="btn gold go" id="btnGo" data-i18n="play"></button></div>
     <div class="lo">
       <aside class="prev"><canvas id="pvCv" width="220" height="240"></canvas><b id="pvName"></b><small id="pvInfo"></small></aside>
       <div class="side">
-        <div class="tabs"><button class="tab on" data-tab="char" data-i18n="tChar"></button><button class="tab" data-tab="weapon" data-i18n="tWeapon"></button><button class="tab" data-tab="map" data-i18n="tMap"></button><button class="tab" data-tab="mode" data-i18n="tMode"></button></div>
+        <div class="tabs"><button class="tab on" data-tab="char" data-i18n="tChar"></button><button class="tab" data-tab="wear" data-i18n="tWear"></button><button class="tab" data-tab="weapon" data-i18n="tWeapon"></button><button class="tab" data-tab="map" data-i18n="tMap"></button><button class="tab" data-tab="mode" data-i18n="tMode"></button></div>
         <div class="tb" id="tb"></div>
       </div>
     </div>
@@ -294,21 +290,21 @@ const I18N = {
     username:"Non itilizatè", playerId:"ID jwè", copy:"Kopye", copied:"ID kopye", avatar:"Avatar", stats:"Estatistik",
     matches:"Match", wins:"Viktwa", losses:"Defèt", friends:"Zanmi", noClan:"Pa gen klan",
     sound:"Son", vibration:"Vibrasyon", stick:"Gwosè jwystik", language:"Lang", reset:"Efase tout done lokal",
-    resetAsk:"Efase pwofil ak paramèt yo?", resetDone:"Done efase", resume:"Kontinye", quit:"Soti", wave:"Vag", score:"Pwen", win:"Viktwa !", lose:"Ou pèdi", again:"Rejwe", rotate:"Vire telefòn ou an pozisyon orizontal", hint:"Gòch: mache. Dwat: tire. (Klavye: WASD + sourit)", loadout:"Preparasyon", tChar:"Pèsonaj", tWeapon:"Zam", tMap:"Kat", tMode:"Mòd", quality:"Kalite grafik", qHigh:"Wo", qLow:"Ba (pi rapid)", hostLocal:"Mwen se mèt (mwen kreye sal la)", offerCode:"Kòd òf (voye l bay jwè a)", ansCode:"Kòd repons (kole l isit la)", connect:"Konekte", addPlayer:"Ajoute yon jwè", toRoom:"Ale nan sal la", guestLocal:"Mwen se jwè (mwen rantre)", genAns:"Kreye repons", createRoom:"Kreye sal", capacity:"Kapasite", private:"Sal prive", publicRooms:"Sal piblik", joinCode:"Kòd sal", joinRoom:"Rantre", rejoin:"Rantre ankò", refresh:"Aktyalize", noServer:"Mete adrès sèvè a nan Paramèt pou jwe online.", server:"Adrès sèvè (opsyonèl, wss://...)", connErr:"Pa ka konekte", room:"Sal", ready:"Mwen pare", start:"Kòmanse", leave:"Kite sal la", notReady:"Tout jwè dwe pare", needTwo:"Mòd sa mande 2 jwè omwen", change:"Chanje pèsonaj/zam", lost:"Koneksyon pèdi", closed:"Mèt la fèmen sal la", full:"Sal la plen", clanName:"Non klan", clanDesc2:"Deskripsyon", createClan:"Kreye klan", clanCode:"Kòd envitasyon", joinClan:"Rantre nan klan", leaveClan:"Kite klan", members:"Manm", history:"Istwa match", leader:"Chèf", officer:"Ofisye", member:"Manm", noHist:"Poko gen match", srvNeed:"Ou bezwen sèvè a pou rantre nan yon klan", addFriend:"Ajoute", copied2:"Kopye", draw:"Egalite" },
+    resetAsk:"Efase pwofil ak paramèt yo?", resetDone:"Done efase", resume:"Kontinye", quit:"Soti", wave:"Vag", score:"Pwen", win:"Viktwa !", lose:"Ou pèdi", again:"Rejwe", rotate:"Vire telefòn ou an pozisyon orizontal", hint:"Gòch: mache. Dwat: tire. (Klavye: WASD + sourit)", loadout:"Preparasyon", tChar:"Pèsonaj", tWear:"Rad", tWeapon:"Zam", tMap:"Kat", tMode:"Mòd", quality:"Kalite grafik", qHigh:"Wo", qLow:"Ba (pi rapid)", hostLocal:"Mwen se mèt (mwen kreye sal la)", offerCode:"Kòd òf (voye l bay jwè a)", ansCode:"Kòd repons (kole l isit la)", connect:"Konekte", addPlayer:"Ajoute yon jwè", toRoom:"Ale nan sal la", guestLocal:"Mwen se jwè (mwen rantre)", genAns:"Kreye repons", createRoom:"Kreye sal", capacity:"Kapasite", private:"Sal prive", publicRooms:"Sal piblik", joinCode:"Kòd sal", joinRoom:"Rantre", rejoin:"Rantre ankò", refresh:"Aktyalize", noServer:"Mete adrès sèvè a nan Paramèt pou jwe online.", server:"Adrès sèvè (opsyonèl, wss://...)", connErr:"Pa ka konekte", room:"Sal", ready:"Mwen pare", start:"Kòmanse", leave:"Kite sal la", notReady:"Tout jwè dwe pare", needTwo:"Mòd sa mande 2 jwè omwen", change:"Chanje pèsonaj/zam", lost:"Koneksyon pèdi", closed:"Mèt la fèmen sal la", full:"Sal la plen", clanName:"Non klan", clanDesc2:"Deskripsyon", createClan:"Kreye klan", clanCode:"Kòd envitasyon", joinClan:"Rantre nan klan", leaveClan:"Kite klan", members:"Manm", history:"Istwa match", leader:"Chèf", officer:"Ofisye", member:"Manm", noHist:"Poko gen match", srvNeed:"Ou bezwen sèvè a pou rantre nan yon klan", addFriend:"Ajoute", copied2:"Kopye", draw:"Egalite" },
   fr: { play:"Jouer", profile:"Profil", settings:"Paramètres", offlineReady:"Fonctionne hors ligne", modes:"Modes de jeu",
     solo:"Solo", soloDesc:"Hors ligne, contre des bots", testArena:"Disponible", local:"Local", localDesc:"Même Wi-Fi ou même écran",
     online:"En ligne", onlineDesc:"Salles avec code pour inviter des amis", clan:"Clan", clanDesc:"Créer ou rejoindre un clan", stage:"Étape",
     username:"Nom d’utilisateur", playerId:"ID joueur", copy:"Copier", copied:"ID copié", avatar:"Avatar", stats:"Statistiques",
     matches:"Matchs", wins:"Victoires", losses:"Défaites", friends:"Amis", noClan:"Aucun clan",
     sound:"Son", vibration:"Vibration", stick:"Taille du joystick", language:"Langue", reset:"Effacer toutes les données locales",
-    resetAsk:"Effacer le profil et les paramètres ?", resetDone:"Données effacées", resume:"Reprendre", quit:"Quitter", wave:"Vague", score:"Score", win:"Victoire !", lose:"Défaite", again:"Rejouer", rotate:"Tourne ton téléphone en mode paysage", hint:"Gauche : bouger. Droite : tirer. (Clavier : WASD + souris)", loadout:"Préparation", tChar:"Personnage", tWeapon:"Arme", tMap:"Carte", tMode:"Mode", quality:"Qualité graphique", qHigh:"Élevée", qLow:"Basse (plus rapide)" },
+    resetAsk:"Effacer le profil et les paramètres ?", resetDone:"Données effacées", resume:"Reprendre", quit:"Quitter", wave:"Vague", score:"Score", win:"Victoire !", lose:"Défaite", again:"Rejouer", rotate:"Tourne ton téléphone en mode paysage", hint:"Gauche : bouger. Droite : tirer. (Clavier : WASD + souris)", loadout:"Préparation", tChar:"Personnage", tWear:"Tenue", tWeapon:"Arme", tMap:"Carte", tMode:"Mode", quality:"Qualité graphique", qHigh:"Élevée", qLow:"Basse (plus rapide)" },
   en: { play:"Play", profile:"Profile", settings:"Settings", offlineReady:"Works offline", modes:"Game modes",
     solo:"Solo", soloDesc:"Offline, against bots", testArena:"Available", local:"Local", localDesc:"Same Wi-Fi or same screen",
     online:"Online", onlineDesc:"Rooms with a code to invite friends", clan:"Clan", clanDesc:"Create or join a clan", stage:"Stage",
     username:"Username", playerId:"Player ID", copy:"Copy", copied:"ID copied", avatar:"Avatar", stats:"Statistics",
     matches:"Matches", wins:"Wins", losses:"Losses", friends:"Friends", noClan:"No clan",
     sound:"Sound", vibration:"Vibration", stick:"Joystick size", language:"Language", reset:"Erase all local data",
-    resetAsk:"Erase profile and settings?", resetDone:"Data erased", resume:"Resume", quit:"Quit", wave:"Wave", score:"Score", win:"Victory!", lose:"Defeat", again:"Play again", rotate:"Turn your phone to landscape", hint:"Left: move. Right: shoot. (Keyboard: WASD + mouse)", loadout:"Loadout", tChar:"Character", tWeapon:"Weapon", tMap:"Map", tMode:"Mode", quality:"Graphics quality", qHigh:"High", qLow:"Low (faster)" }
+    resetAsk:"Erase profile and settings?", resetDone:"Data erased", resume:"Resume", quit:"Quit", wave:"Wave", score:"Score", win:"Victory!", lose:"Defeat", again:"Play again", rotate:"Turn your phone to landscape", hint:"Left: move. Right: shoot. (Keyboard: WASD + mouse)", loadout:"Loadout", tChar:"Character", tWear:"Outfit", tWeapon:"Weapon", tMap:"Map", tMode:"Mode", quality:"Graphics quality", qHigh:"High", qLow:"Low (faster)" }
 };
 const t = k => (I18N[Store.data.settings.lang] || {})[k] || I18N.ht[k] || k;   /* repli sur le kreyòl */
 function applyLang() {
@@ -325,11 +321,10 @@ const Store = {
   key: "cdcf.v1", data: null,
   defaults() {
     return {
-      profile: { name: "Jwè" + (100 + Math.floor(Math.random() * 900)), id: genId(), avatar: 0, char: 0, weapon: 0, map: 0, mode: 0, created: Date.now() },
+      profile: { name: "Jwè" + (100 + Math.floor(Math.random() * 900)), id: genId(), avatar: 0, char: 0, weapon: 0, map: 0, mode: 0, look: {}, created: Date.now() },
       settings: { sound: true, vibration: true, lang: "ht", stick: 1, quality: "high", server: "" },
       stats: { matches: 0, wins: 0, losses: 0 },
       friends: [],      /* Étape 3+ : liste d’amis locale */
-      clan: null,       /* clan (copie locale) */
       rejoin: null
     };
   },
@@ -374,7 +369,6 @@ const UI = {
     this.cur = id;
     if (id === "profile") this.fillProfile();
     if (id === "settings") this.fillSettings();
-    if (id === "clan") Clan.open();
     if (id === "online") Online.open();
     if (id === "room") Room.draw();
   },
@@ -384,7 +378,6 @@ const UI = {
     $("#pid").textContent = d.profile.id;
     $("#stM").textContent = d.stats.matches; $("#stW").textContent = d.stats.wins; $("#stL").textContent = d.stats.losses;
     $("#stF").textContent = d.friends.length; $("#frList").innerHTML = d.friends.map((f, i) => '<div class="row"><span>' + esc(f) + '</span><button class="btn" data-fr="' + i + '">✕</button></div>').join("");
-    $("#stC").textContent = d.clan ? d.clan.name : t("noClan");
     $$(".av").forEach((b, i) => b.classList.toggle("sel", i === d.profile.char));
   },
   fillSettings() {
@@ -445,14 +438,26 @@ function lockLandscape() {   /* plein écran + paysage sur téléphone */
 }
 
 /* ----- Personnages (6) ----- */
-const CHARS = [
-  { n: "Tijan",   skin: "#8a5a35", shirt: "#3b5bdb", hat: "cap",     hc: "#f6b800", hp: 100, sp: 1,    dm: 1,    fr: 1,    d: "Balanse" },
-  { n: "Marisol", skin: "#a0643a", shirt: "#d21034", hat: "bandana", hc: "#f6b800", hp: 90,  sp: 1.12, dm: 1,    fr: 1,    d: "Rapid" },
-  { n: "Kapwa",   skin: "#5c3317", shirt: "#2f9e44", hat: "beanie",  hc: "#101827", hp: 130, sp: .92,  dm: 1,    fr: 1,    d: "Tank (plis sante)" },
-  { n: "Nadèj",   skin: "#7b4a2a", shirt: "#f6b800", hat: "afro",    hc: "#1b1b2f", hp: 100, sp: 1,    dm: 1,    fr: 1.15, d: "Tire vit" },
-  { n: "Dyedone", skin: "#6b3f22", shirt: "#12a39a", hat: "straw",   hc: "#e8c382", hp: 100, sp: 1,    dm: 1.15, fr: 1,    d: "Plis dega" },
-  { n: "Fanfan",  skin: "#b07a4a", shirt: "#7048e8", hat: "hair",    hc: "#101827", hp: 110, sp: 1.05, dm: 1.05, fr: 1.05, d: "Konplè" }
+const HATS = ["kask", "beret", "boonie", "cap", "bandana", "none"], ACCS = ["none", "goggles", "mask", "shades", "headset"];
+const CHARS = [   /* soldats (nom de code) : stats + tenue par défaut */
+  { n: "Vex",    skin: "#8a5a35", shirt: "#4b5d3a", pants: "#3d4a2c", boots: "#16120d", hat: "kask",   hc: "#3d4a2c", vest: 1, vc: "#2b2f26", camo: 1, acc: "goggles", hp: 100, sp: 1,    dm: 1,    fr: 1,    d: "Balanse" },
+  { n: "Sierra", skin: "#a0643a", shirt: "#a58b5a", pants: "#8a7549", boots: "#4a3524", hat: "kask",   hc: "#7c6a45", vest: 1, vc: "#7c6a45", camo: 1, acc: "headset", hp: 90,  sp: 1.12, dm: 1,    fr: 1,    d: "Rapid" },
+  { n: "Granit", skin: "#5c3317", shirt: "#4a4f57", pants: "#2b2f36", boots: "#16120d", hat: "kask",   hc: "#2f3338", vest: 1, vc: "#23262b", camo: 0, acc: "mask",    hp: 130, sp: .92,  dm: 1,    fr: 1,    d: "Tank (plis sante)" },
+  { n: "Fantom", skin: "#7b4a2a", shirt: "#1f2328", pants: "#171a1e", boots: "#000000", hat: "beret",  hc: "#1f2328", vest: 0, vc: "#2b2f26", camo: 0, acc: "shades",  hp: 100, sp: 1,    dm: 1,    fr: 1.15, d: "Tire vit" },
+  { n: "Eko",    skin: "#6b3f22", shirt: "#3f5a6b", pants: "#33505f", boots: "#2b2f36", hat: "boonie", hc: "#33505f", vest: 1, vc: "#1c1f24", camo: 1, acc: "none",    hp: 100, sp: 1,    dm: 1.15, fr: 1,    d: "Plis dega" },
+  { n: "Rook",   skin: "#b07a4a", shirt: "#2f4a2a", pants: "#3d4a2c", boots: "#4a3524", hat: "bandana",hc: "#b5651d", vest: 0, vc: "#2b2f26", camo: 1, acc: "none",    hp: 110, sp: 1.05, dm: 1.05, fr: 1.05, d: "Konplè" }
 ];
+const UNI = ["#4b5d3a", "#a58b5a", "#4a4f57", "#1f2328", "#3f5a6b", "#2f4a2a", "#6b2b2b", "#e8e4d8"], PANTS = ["#3d4a2c", "#8a7549", "#2b2f36", "#171a1e", "#33505f", "#5a4a35"];
+const BOOTS = ["#16120d", "#4a3524", "#2b2f36", "#8a7549", "#d21034"], VESTC = ["#2b2f26", "#1c1f24", "#5b0d1a", "#7c6a45"], SKINS = ["#f0c8a0", "#d9a066", "#b07a4a", "#8a5a35", "#6b3f22", "#4a2a14"];
+const HATN = [["kask", "Kask"], ["beret", "Beret"], ["boonie", "Boni"], ["cap", "Kèt"], ["bandana", "Bandana"], ["none", "Okenn"]];
+const ACCN = [["none", "Okenn"], ["goggles", "Lunèt"], ["mask", "Mask"], ["shades", "Linèt solèy"], ["headset", "Kasèt"]];
+const lookOf = e => Object.assign({}, CHARS[e.ci] || CHARS[0], e.lk || {});
+function cleanLook(o) {   /* valide une tenue reçue du réseau */
+  const r = {}; if (!o || typeof o !== "object") return r;
+  for (const k of ["shirt", "pants", "boots", "hc", "vc", "skin"]) if (/^#[0-9a-f]{6}$/i.test(o[k])) r[k] = o[k];
+  if (HATS.includes(o.hat)) r.hat = o.hat; if (ACCS.includes(o.acc)) r.acc = o.acc;
+  if ("vest" in o) r.vest = !!o.vest; if ("camo" in o) r.camo = !!o.camo; return r;
+}
 
 /* ----- Armes (8) ----- */
 const WEAPONS = [
@@ -474,16 +479,16 @@ const MODES = [
 
 /* ----- Cartes (10) : pat 0 asfalt, 1 sab, 2 zèb, 3 kare, 4 rizyè, 5 brik ----- */
 const MAPS = [
-  { n: "Lari Pòtoprens",   base: "#1d2b4a", alt: "#26375f", pat: 0, k: "bbbc",   cols: ["#d21034", "#12a39a", "#f6b800", "#3b5bdb", "#ff7a2f"], cnt: 6, seed: 11 },
-  { n: "Plaj Jakmèl",      base: "#e8cf94", alt: "#dcbf7e", pat: 1, k: "tttrc",  cols: ["#2f9e44", "#37b24d"], cnt: 9, seed: 23, edge: "#2ab7ca" },
-  { n: "Sitadèl Laferyè",  base: "#6d7280", alt: "#5f6472", pat: 5, k: "rrbc",   cols: ["#8a8f9c", "#a4a9b5"], cnt: 8, seed: 35 },
-  { n: "Mache Wouj",       base: "#a9744a", alt: "#9a663f", pat: 1, k: "cccb",   cols: ["#d21034", "#f6b800", "#12a39a", "#ff7a2f"], cnt: 10, seed: 47 },
-  { n: "Rizyè Latibonit",  base: "#5fae4a", alt: "#4f9a3d", pat: 4, k: "tcr",    cols: ["#2b8a3e", "#8a6d3b"], cnt: 6, seed: 59 },
-  { n: "Okap Lannwit",     base: "#0d1330", alt: "#141b45", pat: 3, k: "bbc",    cols: ["#ff2d95", "#00b8d9", "#7c4dff"], cnt: 7, seed: 61, night: 1 },
-  { n: "Mòn Kafe",         base: "#7a8f3a", alt: "#6b7f2f", pat: 2, k: "ttrc",   cols: ["#3f6b1f", "#5a8a2a"], cnt: 9, seed: 73 },
-  { n: "Pò Sali",          base: "#4a5b6d", alt: "#3f4f60", pat: 3, k: "ccbc",   cols: ["#c0392b", "#2980b9", "#f39c12"], cnt: 9, seed: 85, edge: "#1f6f9a" },
-  { n: "Fò Lib",           base: "#c8b07a", alt: "#b89c66", pat: 5, k: "rrbb",   cols: ["#9c8458", "#b59a68"], cnt: 7, seed: 97 },
-  { n: "Lakou Karnaval",   base: "#3d1d5c", alt: "#4b2570", pat: 3, k: "bcc",    cols: ["#ff7a2f", "#f6b800", "#d21034", "#12a39a"], cnt: 8, seed: 109, fest: 1 }
+  { n: "Downtown Atlas",   base: "#1d2b4a", alt: "#26375f", pat: 0, k: "bbvvc",   cols: ["#d21034", "#12a39a", "#f6b800", "#3b5bdb", "#ff7a2f"], cnt: 6, seed: 11 },
+  { n: "Marina Solèy",      base: "#e8cf94", alt: "#dcbf7e", pat: 1, k: "tttrc",  cols: ["#2f9e44", "#37b24d"], cnt: 9, seed: 23, edge: "#2ab7ca" },
+  { n: "Fò Granit",  base: "#6d7280", alt: "#5f6472", pat: 5, k: "rrbc",   cols: ["#8a8f9c", "#a4a9b5"], cnt: 8, seed: 35 },
+  { n: "Bazaa Nò",       base: "#a9744a", alt: "#9a663f", pat: 1, k: "cccvb",   cols: ["#d21034", "#f6b800", "#12a39a", "#ff7a2f"], cnt: 10, seed: 47 },
+  { n: "Vale Jad",  base: "#5fae4a", alt: "#4f9a3d", pat: 4, k: "tcr",    cols: ["#2b8a3e", "#8a6d3b"], cnt: 6, seed: 59 },
+  { n: "Nuit Neon",     base: "#0d1330", alt: "#141b45", pat: 3, k: "bbvc",    cols: ["#ff2d95", "#00b8d9", "#7c4dff"], cnt: 7, seed: 61, night: 1 },
+  { n: "Mòn Anbre",         base: "#7a8f3a", alt: "#6b7f2f", pat: 2, k: "ttrc",   cols: ["#3f6b1f", "#5a8a2a"], cnt: 9, seed: 73 },
+  { n: "Dòk Asye",          base: "#4a5b6d", alt: "#3f4f60", pat: 3, k: "ccbvc",   cols: ["#c0392b", "#2980b9", "#f39c12"], cnt: 9, seed: 85, edge: "#1f6f9a" },
+  { n: "Ruin Oka",           base: "#c8b07a", alt: "#b89c66", pat: 5, k: "rrbb",   cols: ["#9c8458", "#b59a68"], cnt: 7, seed: 97 },
+  { n: "Plaza Festa",   base: "#3d1d5c", alt: "#4b2570", pat: 3, k: "bvcc",    cols: ["#ff7a2f", "#f6b800", "#d21034", "#12a39a"], cnt: 8, seed: 109, fest: 1 }
 ];
 const rng = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 
@@ -491,7 +496,7 @@ function genMap(m) {   /* obstacles générés à partir d’une graine : même 
   const R = rng(m.seed), ws = [], top = m.edge ? 60 : 30; let tries = 0;
   while (ws.length < m.cnt && tries++ < 500) {
     const k = m.k[Math.floor(R() * m.k.length)];
-    const z = { b: [90 + R() * 50, 70 + R() * 40], c: [38, 38], t: [26, 26], r: [44 + R() * 20, 40 + R() * 16] }[k];
+    const z = { b: [90 + R() * 50, 70 + R() * 40], c: [38, 38], t: [26, 26], r: [44 + R() * 20, 40 + R() * 16], v: [60, 32] }[k];
     const x = 30 + R() * (WW - 60 - z[0]), y = top + R() * (HH - top - 30 - z[1]);
     if (Math.hypot(x + z[0] / 2 - 480, y + z[1] / 2 - 270) < 130) continue;
     if (ws.some(o => x < o.x + o.w + 30 && x + z[0] > o.x - 30 && y < o.y + o.h + 30 && y + z[1] > o.y - 30)) continue;
@@ -510,6 +515,11 @@ function drawWall(g, r) {
     g.fillRect(x + 4, y + 5, w, h); g.fillStyle = c; g.fillRect(x, y, w, h);
     g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 3; g.strokeRect(x + 2, y + 2, w - 4, h - 4);
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h); g.moveTo(x + w, y); g.lineTo(x, y + h); g.stroke();
+  } else if (k === "v") {
+    g.fillRect(x + 3, y + 5, w, h); g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, 7) : g.rect(x, y, w, h); g.fill();
+    g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(x + w * .58, y + 4, w * .2, h - 8); g.fillRect(x + w * .14, y + 5, w * .14, h - 10);
+    g.fillStyle = "rgba(255,255,255,.25)"; g.fillRect(x + w * .32, y + 4, w * .24, h - 8);
+    g.fillStyle = "#101010"; g.fillRect(x + 6, y - 2, 11, 4); g.fillRect(x + w - 17, y - 2, 11, 4); g.fillRect(x + 6, y + h - 2, 11, 4); g.fillRect(x + w - 17, y + h - 2, 11, 4);
   } else if (k === "t") {
     const cx = x + w / 2, cy = y + h / 2;
     g.beginPath(); g.ellipse(cx + 4, cy + 10, 18, 8, 0, 0, 7); g.fill();
@@ -544,24 +554,34 @@ function buildBg(m, walls) {   /* fond statique dessiné une seule fois */
 }
 
 /* ----- Dessin d’un personnage (jeu, aperçu, portraits) ----- */
-function drawPerson(g, e, L, wp, sc) {
+function drawPerson(g, e, L, wp, sc) {   /* soldat vu de côté */
   sc = sc || 1; g.save(); g.translate(e.x, e.y); g.scale(sc, sc);
   const a = e.a || 0, c = Math.cos(a), n = Math.sin(a), s = Math.sin(e.ph || 0) * 4, fx = c < 0 ? -1 : 1;
-  g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(0, 12, 12, 5, 0, 0, 7); g.fill();
-  g.fillStyle = "#1b1b2f"; g.fillRect(-7, 4 + s * .5, 5, 9); g.fillRect(2, 4 - s * .5, 5, 9);
-  g.fillStyle = L.shirt; g.beginPath(); g.ellipse(0, -3, 10, 11, 0, 0, 7); g.fill();
+  const sk = L.skin || "#8a5a35", hc = L.hc || "#3d4a2c", bo = L.boots || "#16120d";
+  g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(0, 13, 13, 5, 0, 0, 7); g.fill();
+  g.fillStyle = L.pants || "#3d4a2c"; g.fillRect(-7, 3 + s * .5, 5, 8); g.fillRect(2, 3 - s * .5, 5, 8);
+  g.fillStyle = bo; g.fillRect(-8, 10 + s * .5, 7, 4); g.fillRect(1, 10 - s * .5, 7, 4);
+  g.fillStyle = L.shirt || "#4b5d3a"; g.beginPath(); g.ellipse(0, -3, 10, 11, 0, 0, 7); g.fill();
+  if (L.camo) { g.fillStyle = "rgba(0,0,0,.24)"; for (const q of [[-5, -8, 3.5], [4, -3, 3], [-3, 3, 3], [6, -9, 2.5], [-7, -1, 2]]) { g.beginPath(); g.arc(q[0], q[1], q[2], 0, 7); g.fill(); } }
+  if (L.vest) { g.fillStyle = L.vc || "#2b2f26"; g.fillRect(-8, -11, 16, 15); g.fillStyle = "rgba(255,255,255,.14)"; g.fillRect(-6, -1, 5, 4); g.fillRect(1, -1, 5, 4); }
   if (wp) {
-    g.lineCap = "round"; g.strokeStyle = L.skin; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -3); g.lineTo(c * 13, -3 + n * 13); g.stroke();
+    g.lineCap = "round"; g.strokeStyle = bo; g.lineWidth = 4.5; g.beginPath(); g.moveTo(0, -3); g.lineTo(c * 13, -3 + n * 13); g.stroke();
     g.strokeStyle = wp.c; g.lineWidth = wp.w; g.beginPath(); g.moveTo(c * 8, -3 + n * 8); g.lineTo(c * (10 + wp.len), -3 + n * (10 + wp.len)); g.stroke();
   }
-  if (L.hat === "afro") { g.fillStyle = L.hc; g.beginPath(); g.arc(0, -23, 12, 0, 7); g.fill(); }
-  g.fillStyle = L.skin; g.beginPath(); g.arc(0, -18, 9, 0, 7); g.fill(); g.fillStyle = L.hc;
-  if (L.hat === "cap") { g.beginPath(); g.arc(0, -20, 9.5, Math.PI, 0); g.fill(); g.fillRect(fx > 0 ? 0 : -14, -21, 14, 3); }
-  else if (L.hat === "bandana") { g.fillRect(-9, -24, 18, 4); g.beginPath(); g.arc(-fx * 9, -22, 3, 0, 7); g.fill(); }
-  else if (L.hat === "beanie") { g.beginPath(); g.arc(0, -21, 9.5, Math.PI, 0); g.fill(); g.fillStyle = "#fff6e0"; g.fillRect(-9.5, -23, 19, 3); }
-  else if (L.hat === "straw") { g.beginPath(); g.ellipse(0, -24, 15, 4, 0, 0, 7); g.fill(); g.beginPath(); g.arc(0, -24, 8, Math.PI, 0); g.fill(); }
-  else if (L.hat === "hair") { g.beginPath(); g.arc(0, -21, 9.5, Math.PI, 0); g.fill(); }
-  g.fillStyle = "#101827"; g.fillRect(fx * 4 - 1, -18, 2, 3); g.restore();
+  g.fillStyle = sk; g.beginPath(); g.arc(0, -18, 9, 0, 7); g.fill(); g.fillStyle = hc;
+  const h = L.hat;
+  if (h === "kask") { g.beginPath(); g.arc(0, -19.5, 10.5, Math.PI, 0); g.fill(); g.fillRect(-10.5, -20, 21, 3); g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(-10.5, -22, 21, 1.5); }
+  else if (h === "beret") { g.beginPath(); g.ellipse(fx * 2, -24, 10.5, 4.5, 0, 0, 7); g.fill(); g.fillStyle = "#1b1b2f"; g.beginPath(); g.arc(0, -21, 9, Math.PI, 0); g.fill(); }
+  else if (h === "boonie") { g.beginPath(); g.ellipse(0, -22, 15, 4, 0, 0, 7); g.fill(); g.beginPath(); g.arc(0, -22.5, 8.5, Math.PI, 0); g.fill(); }
+  else if (h === "cap") { g.beginPath(); g.arc(0, -20, 9.5, Math.PI, 0); g.fill(); g.fillRect(fx > 0 ? 0 : -14, -21, 14, 3); }
+  else if (h === "bandana") { g.fillRect(-9, -24, 18, 4); g.beginPath(); g.arc(-fx * 9, -22, 3, 0, 7); g.fill(); g.fillStyle = "#1b1b2f"; g.beginPath(); g.arc(0, -22, 8.5, Math.PI, 0); g.fill(); }
+  else { g.fillStyle = "#1b1b2f"; g.beginPath(); g.arc(0, -21, 9.5, Math.PI, 0); g.fill(); }
+  const ac = L.acc;
+  if (ac === "goggles") { g.fillStyle = "#15181c"; g.fillRect(-9.5, -21, 19, 4); g.fillStyle = "#7fd4ff"; g.fillRect(fx > 0 ? 1 : -9, -20.5, 8, 3); }
+  else if (ac === "shades") { g.fillStyle = "#050505"; g.fillRect(-7.5, -20, 15, 3.5); }
+  else if (ac === "mask") { g.fillStyle = "#1c1c22"; g.fillRect(-8.5, -17, 17, 7); g.fillStyle = "#101827"; g.fillRect(fx * 4 - 1, -19, 2, 3); }
+  else { if (ac === "headset") { g.fillStyle = "#222"; g.fillRect(-11, -21, 3, 6); g.fillRect(8, -21, 3, 6); g.fillRect(fx > 0 ? 8 : -12, -16, 4, 1.5); } g.fillStyle = "#101827"; g.fillRect(fx * 4 - 1, -18, 2, 3); }
+  g.restore();
 }
 const PORT = {};
 function portrait(i) {
@@ -572,7 +592,12 @@ function portrait(i) {
 }
 
 /* ----- Moteur (solo + multijoueur hôte-autoritaire) ----- */
-const BOSSLOOK = { skin: "#4a2a14", shirt: "#101827", hat: "cap", hc: "#d21034" };
+const BOTV = [   /* soldats ennemis : uniformes sombres rouge/gris */
+  { skin: "#a0643a", shirt: "#6b2b2b", pants: "#3a2323", boots: "#16120d", hat: "kask",  hc: "#2b2f36", vest: 1, vc: "#1c1f24", camo: 1, acc: "goggles" },
+  { skin: "#7b4a2a", shirt: "#4a4f57", pants: "#2b2f36", boots: "#16120d", hat: "beret", hc: "#6b2b2b", vest: 1, vc: "#2b2f26", camo: 0, acc: "shades" },
+  { skin: "#5c3317", shirt: "#5a3d3d", pants: "#33281f", boots: "#2b2f36", hat: "kask",  hc: "#1c1f24", vest: 1, vc: "#5b0d1a", camo: 1, acc: "mask" }];
+const botLook = (i, boss) => boss ? { skin: "#4a2a14", shirt: "#1c1f24", pants: "#171a1e", boots: "#000000", hat: "kask", hc: "#5b0d1a", vest: 1, vc: "#5b0d1a", camo: 0, acc: "mask" } : BOTV[(i | 0) % 3];
+const BOSSLOOK = botLook(0, 1);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const Game = {
   W: WW, H: HH, cv: null, g: null, w: 0, h: 0, dpr: 1, sc: 1, ox: 0, oy: 0,
@@ -628,14 +653,14 @@ const Game = {
   /* ---------- Cycle de partie ---------- */
   start() {   /* solo */
     const P = Store.data.profile;
-    this.begin({ map: P.map || 0, mode: P.mode === 4 ? 0 : (P.mode || 0), me: "h", role: null, players: [{ id: "h", name: P.name, ci: P.char || 0, wi: P.weapon || 0, team: 0 }] });
+    this.begin({ map: P.map || 0, mode: P.mode === 4 ? 0 : (P.mode || 0), me: "h", role: null, players: [{ id: "h", name: P.name, ci: P.char || 0, wi: P.weapon || 0, team: 0, lk: P.look }] });
   },
   begin(cfg) {
     UI.show("game"); lockLandscape(); this.resize();
     this.me = cfg.me; this.mp = cfg.role || null; this.mapi = cfg.map | 0; this.mode = cfg.mode | 0;
     const m = MAPS[this.mapi] || MAPS[0]; this.top = m.edge ? 50 : 14;
     this.walls = genMap(m); this.bg = buildBg(m, this.walls);
-    this.pl = cfg.players.map((q, i) => this.mkPlayer(q, i, cfg.players.length));
+    this.pl = cfg.players.map((q, i) => this.mkPlayer(q, i, cfg.players.length)); this.lkMap = {}; this.pl.forEach(q => { this.lkMap[q.id] = q.lk; });
     this.p = this.pl.find(q => q.id === this.me) || this.pl[0];
     this.myWi = this.p.wi; this.res = null;
     this.bots = []; this.bul = []; this.fx = []; this.wave = 0; this.score = 0; this.gap = 1.5; this.age = 0; this.uid = 0;
@@ -646,7 +671,7 @@ const Game = {
   },
   mkPlayer(q, i, n) {
     const L = CHARS[q.ci] || CHARS[0], tm = q.team || 0, pv = this.mode === 4;
-    return { id: q.id, name: q.name, ci: CHARS[q.ci] ? q.ci : 0, wi: WEAPONS[q.wi] ? q.wi : 0, team: tm,
+    return { id: q.id, name: q.name, lk: cleanLook(q.lk), ci: CHARS[q.ci] ? q.ci : 0, wi: WEAPONS[q.wi] ? q.wi : 0, team: tm,
       x: pv ? (tm ? 880 : 80) : 480 + (i - (n - 1) / 2) * 40, y: pv ? 120 + (i * 97) % 300 : 270, vx: 0, vy: 0, r: 12, hp: L.hp, mx: L.hp, a: 0, ph: 0,
       in: { dx: 0, dy: 0, a: 0, fire: false }, cool: 0, dead: 0, resp: 0, sc: 0 };
   },
@@ -659,7 +684,7 @@ const Game = {
   setPause(v) { if (this.over) return; this.paused = !this.mp && v; $("#pause").classList.toggle("on", v); if (!v) { this.last = performance.now(); this.acc = 0; } },
   end(win, wt) {
     if (this.over) return; this.over = true; this.res = { win: win ? 1 : 0, wt: wt === undefined ? -1 : wt };
-    this.showEnd(); if (this.mp === "host") Room.matchEnd(this.res);
+    this.showEnd();
   },
   showEnd() {
     const r = this.res, pv = this.mode === 4, win = pv ? r.wt === this.p.team : !!r.win, s = Store.data.stats;
@@ -700,12 +725,12 @@ const Game = {
   },
   applySnap(s) {
     const op = this.pl, ob = this.bots;
-    this.pl = s.pl.map(a => { const o = op.find(q => q.id === a[0]); return { id: a[0], x: o ? o.x : a[1], y: o ? o.y : a[2], tx: a[1], ty: a[2], a: a[3], hp: a[4], mx: a[5], ci: a[6], wi: a[7], dead: a[8], team: a[9], name: a[10], sc: a[11], ph: o ? o.ph : 0, r: 12 }; });
+    this.pl = s.pl.map(a => { const o = op.find(q => q.id === a[0]); return { id: a[0], lk: (this.lkMap || {})[a[0]], x: o ? o.x : a[1], y: o ? o.y : a[2], tx: a[1], ty: a[2], a: a[3], hp: a[4], mx: a[5], ci: a[6], wi: a[7], dead: a[8], team: a[9], name: a[10], sc: a[11], ph: o ? o.ph : 0, r: 12 }; });
     this.p = this.pl.find(q => q.id === this.me) || this.p;
     this.bots = s.b.map(a => {
       const o = ob.find(q => q.uid === a[0]), lk = a[6], boss = a[7];
       return { uid: a[0], x: o ? o.x : a[1], y: o ? o.y : a[2], tx: a[1], ty: a[2], a: a[3], hp: a[4], mx: a[5], boss, r: boss ? 20 : 12, s: boss ? 1.7 : 1, ph: o ? o.ph : 0,
-        look: boss ? BOSSLOOK : { skin: SKIN3[lk % 3], shirt: "#d21034", hat: ["cap", "beanie", "hair"][lk % 3], hc: "#3a0a14" } };
+        look: boss ? BOSSLOOK : botLook(lk) };
     });
     this.bul = s.u.map(a => ({ x: a[0], y: a[1], sz: a[2], c: a[3], own: a[4] ? "p" : "b" }));
     this.wave = s.wv; this.score = s.sc; this.time = s.tm; this.kills = s.k; this.banner = s.bn ? 1 : 0; this.btxt = s.bn;
@@ -791,7 +816,7 @@ const Game = {
     do { x = 30 + Math.random() * (WW - 60); y = this.top + 14 + Math.random() * (HH - this.top - 44); }
     while (this.pl.some(q => Math.hypot(x - q.x, y - q.y) < 260) || this.walls.some(r => x > r.x - 18 && x < r.x + r.w + 18 && y > r.y - 18 && y < r.y + r.h + 18));
     return { uid: ++this.uid, lk: i % 3, x, y, vx: 0, vy: 0, r: 12, hp: 40, mx: 40, a: 0, ph: 0, t: 1 + Math.random() * 2, sp: 60 + this.wave * 10 + Math.random() * 20,
-      look: { skin: SKIN3[i % 3], shirt: "#d21034", hat: ["cap", "beanie", "hair"][i % 3], hc: "#3a0a14" } };
+      look: botLook(i) };
   },
   spawn() {
     const M = this.mode, ex = (this.pl.length - 1) * 2; this.banner = 2;
@@ -900,7 +925,7 @@ const Game = {
       } else {
         if (e.dead && pv) continue;
         if (e.dead) g.globalAlpha = .3;
-        const L = CHARS[e.ci]; drawPerson(g, e, pv ? Object.assign({}, L, { shirt: e.team ? "#d21034" : "#3b5bdb" }) : L, WEAPONS[e.wi], 1);
+        const L = lookOf(e); drawPerson(g, e, pv ? Object.assign({}, L, { shirt: e.team ? "#d21034" : "#3b5bdb" }) : L, WEAPONS[e.wi], 1);
         g.globalAlpha = 1;
         if (this.mp) {
           g.font = "600 11px sans-serif"; g.textAlign = "center"; g.fillStyle = "#fff6e0"; g.fillText(e.name, e.x, e.y - 34);
@@ -944,6 +969,12 @@ const Loadout = {
   init() {
     $$(".tab").forEach(b => b.addEventListener("click", () => { this.tab = b.dataset.tab; Sfx.click(); this.render(); }));
     $("#tb").addEventListener("click", e => {
+      const w = e.target.closest(".swb");
+      if (w) {
+        const P = Store.data.profile; P.look = P.look || {};
+        if (w.dataset.k === "reset") P.look = {}; else { let v = w.dataset.v; if (v === "1" || v === "0") v = v === "1"; P.look[w.dataset.k] = v; }
+        Store.save(); Sfx.click(); this.render(); return;
+      }
       const o = e.target.closest(".opt"); if (!o) return;
       Store.data.profile[this.tab] = +o.dataset.i; Store.save(); Sfx.click(); this.render();
     });
@@ -957,16 +988,27 @@ const Loadout = {
     const P = Store.data.profile; let h = "";
     $$(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === this.tab));
     $("#btnGo").textContent = this.from === "room" ? "OK" : t("play");
-    if (this.tab === "char") h = CHARS.map((c, i) => this.opt(i, P.char, '<img alt="" src="' + portrait(i) + '">', c.n, c.d + " · " + c.hp + " HP")).join("");
+    if (this.tab === "wear") h = this.wear(); else if (this.tab === "char") h = CHARS.map((c, i) => this.opt(i, P.char, '<img alt="" src="' + portrait(i) + '">', c.n, c.d + " · " + c.hp + " HP")).join("");
     else if (this.tab === "weapon") h = WEAPONS.map((w, i) => this.opt(i, P.weapon, '<span class="sw" style="background:' + w.c + '"></span>', w.n, "DPS " + Math.round(w.dmg * w.pel / w.cd) + " · " + Math.round(w.spd * w.life) + " px")).join("");
     else if (this.tab === "map") h = MAPS.map((m, i) => this.opt(i, P.map, '<span class="sw" style="background:linear-gradient(135deg,' + m.base + "," + m.alt + ')"></span>', m.n, m.night ? "Lannwit" : m.edge ? "Bò dlo" : "Jou")).join("");
     else h = MODES.map((m, i) => this.opt(i, P.mode, '<span class="sw" style="display:grid;place-items:center;font-size:22px">' + m.i + "</span>", m.n, m.d)).join("");
     $("#tb").innerHTML = h; this.preview();
   },
+  wear() {   /* garde-robe : couleurs, casque, gilet, accessoires */
+    const P = Store.data.profile, L = lookOf({ ci: P.char, lk: P.look });
+    const col = (k, arr) => arr.map(c => '<button class="swb' + (L[k] === c ? " sel" : "") + '" style="background:' + c + '" data-k="' + k + '" data-v="' + c + '" aria-label="' + c + '"></button>').join("");
+    const txt = (k, arr) => arr.map(([v, n]) => '<button class="swb t' + (L[k] === v ? " sel" : "") + '" data-k="' + k + '" data-v="' + v + '">' + n + "</button>").join("");
+    const tog = k => [[1, "Wi"], [0, "Non"]].map(([v, n]) => '<button class="swb t' + (!!L[k] === !!v ? " sel" : "") + '" data-k="' + k + '" data-v="' + v + '">' + n + "</button>").join("");
+    const grp = (n, h) => '<div class="grp"><label>' + n + '</label><div class="sws">' + h + "</div></div>";
+    return grp("Inifòm", col("shirt", UNI)) + grp("Pantalon", col("pants", PANTS)) + grp("Soulye", col("boots", BOOTS)) +
+      grp("Kask / Chapo", txt("hat", HATN)) + grp("Koulè kask", col("hc", UNI)) + grp("Vès tak", tog("vest") + col("vc", VESTC)) +
+      grp("Kamouflaj", tog("camo")) + grp("Akseswa", txt("acc", ACCN)) + grp("Po", col("skin", SKINS)) +
+      '<div class="grp"><button class="swb t" data-k="reset" data-v="1">Reyajiste tenue a</button></div>';
+  },
   preview() {
     const P = Store.data.profile, c = $("#pvCv"), g = c.getContext("2d");
     g.clearRect(0, 0, c.width, c.height);
-    drawPerson(g, { x: 75, y: 150, a: .15, ph: 0 }, CHARS[P.char], WEAPONS[P.weapon], 3.4);
+    drawPerson(g, { x: 75, y: 150, a: .15, ph: 0 }, lookOf({ ci: P.char, lk: P.look }), WEAPONS[P.weapon], 3.4);
     $("#pvName").textContent = CHARS[P.char].n; $("#pvInfo").textContent = WEAPONS[P.weapon].n + " · " + MAPS[P.map].n;
   }
 };
@@ -1060,10 +1102,10 @@ const Rtc = {
    ========================================================= */
 const Room = {
   R: null, started: false, cfg: null,
-  me() { const P = Store.data.profile, c = Store.data.clan; return { name: P.name, ci: P.char, wi: P.weapon, clan: c ? { code: c.code, name: c.name } : null }; },
+  me() { const P = Store.data.profile; return { name: P.name, ci: P.char, wi: P.weapon, lk: P.look || {} }; },
   initHost(code, cap, priv, silent) {
     const m = this.me(); this.started = false;
-    this.R = { code, cap, priv, map: 0, mode: 0, players: [{ id: "h", name: m.name, ci: m.ci, wi: m.wi, ready: 1, clan: m.clan }] };
+    this.R = { code, cap, priv, map: 0, mode: 0, players: [{ id: "h", name: m.name, ci: m.ci, wi: m.wi, ready: 1, lk: m.lk }] };
     this.bc(); if (!silent) UI.show("room");
   },
   bc() { const P = Store.data.profile, R = this.R; R.map = P.map | 0; R.mode = P.mode | 0; Net.all({ t: "lobby", R }); this.draw(); },
@@ -1078,13 +1120,13 @@ const Room = {
     const R = this.R; if (!R) return; const ex = R.players.find(p => p.id === id);
     if (ex) { if (this.started) Net.toPeer(id, { t: "start", cfg: this.cfg }); this.bc(); return; }
     if (R.players.length >= R.cap || this.started) { Net.toPeer(id, { t: "full" }); return; }
-    R.players.push({ id, name: String(name || "Jwè").slice(0, 16), ci: 0, wi: 0, ready: 0, clan: null }); this.bc();
+    R.players.push({ id, name: String(name || "Jwè").slice(0, 16), ci: 0, wi: 0, ready: 0, lk: {} }); this.bc();
   },
   peerLeave(id) { if (!this.R) return; this.R.players = this.R.players.filter(p => p.id !== id); Game.drop(id); this.bc(); },
   hostRecv(id, m) {
     if (m.t === "in") { Game.onInput(id, m); return; }
     const p = this.R && this.R.players.find(x => x.id === id); if (!p) return;
-    if (m.t === "hello") { p.ci = CHARS[m.ci] ? m.ci : 0; p.wi = WEAPONS[m.wi] ? m.wi : 0; p.clan = m.clan && m.clan.code ? { code: String(m.clan.code), name: String(m.clan.name).slice(0, 20) } : null; if (m.name) p.name = String(m.name).slice(0, 16); this.bc(); }
+    if (m.t === "hello") { p.ci = CHARS[m.ci] ? m.ci : 0; p.wi = WEAPONS[m.wi] ? m.wi : 0; p.lk = cleanLook(m.lk); if (m.name) p.name = String(m.name).slice(0, 16); this.bc(); }
     else if (m.t === "ready") { p.ready = m.v ? 1 : 0; this.bc(); }
     else if (m.t === "leave") this.peerLeave(id);
   },
@@ -1098,26 +1140,16 @@ const Room = {
   },
   myChange() {
     if (Net.role === "guest") this.guestHello();
-    else if (Net.role === "host") { const m = this.me(), p = this.R.players[0]; p.ci = m.ci; p.wi = m.wi; this.bc(); }
+    else if (Net.role === "host") { const m = this.me(), p = this.R.players[0]; p.ci = m.ci; p.wi = m.wi; p.lk = m.lk; this.bc(); }
   },
-  team(p, i) {
-    const R = this.R; if (R.mode !== 4) return 0;
-    const hc = R.players[0].clan;
-    if (hc && R.players.some(q => q.clan && q.clan.code !== hc.code)) return p.clan && p.clan.code === hc.code ? 0 : 1;
-    return i % 2;
-  },
+  team(p, i) { return this.R.mode === 4 ? i % 2 : 0; },
   start() {
     const R = this.R; if (!R) return; this.bc();
     if (R.mode === 4 && R.players.length < 2) return toast(t("needTwo"));
     if (R.players.some(p => !p.ready)) return toast(t("notReady"));
     R.players.forEach((p, i) => { p.team = this.team(p, i); });
-    this.cfg = { map: R.map, mode: R.mode, players: R.players.map(p => ({ id: p.id, name: p.name, ci: p.ci, wi: p.wi, team: p.team })) };
+    this.cfg = { map: R.map, mode: R.mode, players: R.players.map(p => ({ id: p.id, name: p.name, ci: p.ci, wi: p.wi, team: p.team, lk: p.lk })) };
     this.started = true; Net.all({ t: "start", cfg: this.cfg }); Game.begin(Object.assign({}, this.cfg, { me: "h", role: "host" }));
-  },
-  matchEnd(res) {   /* Clan vs Clan : l’hôte enregistre le résultat de chaque clan */
-    const R = this.R; if (!R || Game.mode !== 4) return; const cs = {};
-    R.players.forEach(p => { if (p.clan) cs[p.team] = p.clan; });
-    if (cs[0] && cs[1] && cs[0].code !== cs[1].code) [0, 1].forEach(tm => Clan.call({ op: "result", code: cs[tm].code, vs: cs[1 - tm].name, won: res.wt === tm }));
   },
   leave() {
     if (Net.role === "guest") Net.toHost({ t: "leave" }); else if (Net.role === "host") Net.all({ t: "closed" });
@@ -1161,59 +1193,6 @@ const Local = {
   copy(id) { const el = $(id); el.select(); try { navigator.clipboard.writeText(el.value); } catch (e) { document.execCommand("copy"); } toast(t("copied2")); }
 };
 
-/* =========================================================
-   SECTION 9E : CLANS (serveur si disponible, sinon clan local)
-   ========================================================= */
-const LOGOS = ["🛡️", "⚔️", "🔥", "🌴", "⭐", "⚡", "🌊", "💎"];
-const Clan = {
-  logo: 0,
-  async call(d) {
-    const P = Store.data.profile; d.t = "clan"; d.pid = P.id; d.pname = P.name;
-    if (Net.url()) {
-      try { await Net.open(); const r = await Net.req(d); if (r.err) { toast(r.err); return null; } this.cache(r.clan, d); return r; }
-      catch (e) { toast(t("connErr")); return null; }
-    }
-    return this.local(d);
-  },
-  cache(c, d) { const s = Store.data; if (d.op === "leave") s.clan = null; else if (c && (d.op === "create" || d.op === "join" || (s.clan && s.clan.code === c.code))) s.clan = c; Store.save(); },
-  local(d) {
-    const s = Store.data, P = s.profile;
-    if (d.op === "create") s.clan = { code: "L" + Math.random().toString(36).slice(2, 7).toUpperCase(), name: d.name, desc: d.desc, logo: d.logo, members: [{ pid: P.id, name: P.name, role: "leader" }], m: 0, w: 0, l: 0, hist: [] };
-    else if (d.op === "leave") s.clan = null;
-    else if (d.op === "join") { toast(t("srvNeed")); return null; }
-    else if (d.op === "result" && s.clan) { s.clan.m++; d.won ? s.clan.w++ : s.clan.l++; s.clan.hist.unshift({ vs: d.vs, won: d.won, t: Date.now() }); }
-    Store.save(); return { clan: s.clan };
-  },
-  open() { const c = Store.data.clan; this.render(); if (c && Net.url()) this.call({ op: "get", code: c.code }).then(() => this.render()); },
-  render() {
-    const c = Store.data.clan, P = Store.data.profile; let h;
-    if (!c) {
-      h = '<div class="panel"><label>' + t("clanName") + '</label><input id="cnName" maxlength="20" type="text" autocomplete="off"><label>' + t("clanDesc2") + '</label><input id="cnDesc" maxlength="60" type="text" autocomplete="off"><div class="avatars">' +
-        LOGOS.map((l, i) => '<button class="av' + (i === this.logo ? " sel" : "") + '" data-logo="' + i + '">' + l + "</button>").join("") +
-        '</div><button class="btn gold" data-op="create">' + t("createClan") + '</button></div><div class="panel"><label>' + t("clanCode") + '</label><input id="cnCode" type="text" maxlength="8" autocomplete="off"><button class="btn" data-op="join">' + t("joinClan") + "</button></div>";
-    } else {
-      const lead = c.members.some(x => x.pid === P.id && x.role === "leader");
-      const mem = c.members.map(x => '<div class="row"><span>' + esc(x.name) + " <small>" + t(x.role) + "</small></span>" + (lead && x.pid !== P.id ? '<span><button class="btn" data-role="' + (x.role === "officer" ? "member" : "officer") + '" data-pid="' + esc(x.pid) + '">' + (x.role === "officer" ? "↓" : "↑") + '</button> <button class="btn" data-role="kick" data-pid="' + esc(x.pid) + '">✕</button></span>' : "") + "</div>").join("");
-      const his = c.hist.slice(0, 5).map(x => '<div class="row"><span>vs ' + esc(x.vs) + "</span><b>" + (x.won ? "✔" : "✘") + "</b></div>").join("") || "<small>" + t("noHist") + "</small>";
-      h = '<div class="panel"><div class="row"><b style="font-size:22px">' + (LOGOS[c.logo | 0] || "🛡️") + " " + esc(c.name) + "</b><b>" + c.w + "W / " + c.l + "L</b></div><small>" + esc(c.desc || "") + '</small><div class="row"><span>' + t("clanCode") + ': <b id="clCode">' + esc(c.code) + '</b></span><button class="btn" data-op="copy">' + t("copy") + '</button></div><button class="btn danger" data-op="leave">' + t("leaveClan") + "</button></div>" +
-        '<div class="panel"><label>' + t("members") + " (" + c.members.length + ")</label>" + mem + '</div><div class="panel wide"><label>' + t("history") + "</label>" + his + "</div>";
-    }
-    $("#clanBody").innerHTML = h;
-  },
-  init() {
-    $("#clanBody").addEventListener("click", async e => {
-      const b = e.target.closest("button"); if (!b) return; const c = Store.data.clan; Sfx.click();
-      if (b.dataset.logo) { this.logo = +b.dataset.logo; this.render(); return; }
-      if (b.dataset.role) await this.call({ op: "role", code: c.code, target: b.dataset.pid, role: b.dataset.role });
-      else if (b.dataset.op === "create") { const n = $("#cnName").value.trim(); if (!n) return; await this.call({ op: "create", name: n, desc: $("#cnDesc").value.trim(), logo: this.logo }); }
-      else if (b.dataset.op === "join") { const k = $("#cnCode").value.trim().toUpperCase(); if (!k) return; await this.call({ op: "join", code: k }); }
-      else if (b.dataset.op === "leave") await this.call({ op: "leave", code: c.code });
-      else if (b.dataset.op === "copy") { try { navigator.clipboard.writeText(c.code); } catch (x) {} toast(t("copied2")); return; }
-      this.render();
-    });
-  }
-};
-
 /* ----- Branchement des boutons des nouveaux écrans ----- */
 const Screens = {
   init() {
@@ -1230,7 +1209,6 @@ const Screens = {
     $("#btnRmReady").onclick = e => { const v = !e.currentTarget.classList.toggle("gold"); Net.toHost({ t: "ready", v: v ? 1 : 0 }); };
     $("#btnRmStart").onclick = () => Room.start();
     $("#btnRmLeave").onclick = () => Room.leave();
-    Clan.init();
   }
 };
 
@@ -1252,4 +1230,3 @@ window.addEventListener("pointerdown", lockLandscape, { once: true });
 </script>
 </body>
 </html>
- 
