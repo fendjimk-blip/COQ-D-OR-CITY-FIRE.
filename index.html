@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ht">
 <head>
 <meta charset="utf-8">
@@ -155,7 +155,7 @@ select{background:#0d0a1c;border:2px solid #ff3d7f;border-radius:4px;color:#fff;
 .av{border-radius:4px;border-color:rgba(255,61,127,.5)}.av.sel{box-shadow:0 0 14px rgba(255,183,3,.7)}
 select,.panel input[type=text]{border-radius:4px;border-color:rgba(255,61,127,.45)}
 .row input[type=checkbox]{accent-color:#ff3d7f}
-.screen:not(#s-game){zoom:var(--ui,1)}
+.screen:not(#s-game):not(#s-ctl){zoom:var(--ui,1)}
 .pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
 .pf .bar{grid-column:1/-1;margin-bottom:4px}
 .pfc{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -236,6 +236,25 @@ details.adv summary{cursor:pointer;font-weight:700;padding:6px 0}
 .opt{border:2px solid rgba(255,194,26,.4);border-radius:3px;background:linear-gradient(180deg,#1a0d2a,#0d0518);box-shadow:inset 0 0 0 2px #0d0518}
 .opt.sel{border-color:#ffc21a;box-shadow:inset 0 0 0 2px #0d0518,0 0 12px rgba(255,194,26,.55)}
 .av{border:2px solid rgba(255,194,26,.5);border-radius:3px}.av.sel{box-shadow:0 0 0 2px #ffc21a,0 0 14px rgba(255,194,26,.6)}
+#s-ctl{padding:0;background:#000;overflow:hidden;touch-action:none}#s-ctl::before{display:none}
+.stage{position:absolute;inset:0}#ctlCv{position:absolute;inset:0;width:100%;height:100%}
+.cw{position:absolute;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;color:#fff;border:3px solid #ffc21a;background:rgba(10,6,20,.55);border-radius:50%;font-weight:900;box-shadow:0 0 0 2px #0d0518,0 4px 10px rgba(0,0,0,.6)}
+.cw.st{background:radial-gradient(circle,rgba(255,194,26,.18),rgba(10,6,20,.6))}.cw.on{border-color:#ff3d7f;cursor:grabbing}
+.cw i{font-style:normal}.cw b{position:absolute;bottom:-20px;font-size:11px;white-space:nowrap;text-shadow:1px 1px 0 #000;letter-spacing:1px;text-transform:uppercase}
+.ctlbar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:6px 10px;background:linear-gradient(180deg,rgba(10,6,20,.92),rgba(10,6,20,.6));z-index:3;flex-wrap:wrap}
+.ctlbar label{display:flex;flex-direction:column;font-size:11px;gap:2px;min-width:90px}.ctlbar input{width:100%;accent-color:#ffc21a}
+.ctlt{display:flex;flex-direction:column;flex:1;min-width:130px}.ctlt b{font-family:Impact,"Arial Black",sans-serif;letter-spacing:2px;color:#ffc21a;text-transform:uppercase}.ctlt small{opacity:.85;font-size:11px}
+.ctlbar .btn{min-height:38px;padding:4px 12px;font-size:14px}
+/* ===== passe gangster : rayures de costume, laiton doré, jetons de casino ===== */
+.screen:not(#s-game):not(#s-ctl)::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(90deg,rgba(255,194,26,.05) 0 1px,transparent 1px 14px),radial-gradient(ellipse at 50% 125%,rgba(179,18,43,.5),transparent 60%)}
+.panel,.opt,.prev{background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 8px),linear-gradient(180deg,rgba(26,12,38,.94),rgba(10,5,16,.94));border:1px solid rgba(255,194,26,.55);border-left:4px solid #b3122b;border-radius:3px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.5)}
+.opt.sel{border-color:#ffc21a;border-left-color:#ffc21a;background:linear-gradient(180deg,rgba(179,18,43,.55),rgba(60,8,20,.9))}
+.btn{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 7px),linear-gradient(180deg,#1b0d2a,#0d0518);border:2px solid #ffc21a;border-left:6px solid #b3122b;color:#ffc21a;text-shadow:1px 1px 0 #000;box-shadow:inset 0 0 0 2px #0d0518,0 3px 0 #07020e}
+.tab{border:2px solid #ffc21a;color:#ffc21a;background:linear-gradient(180deg,#1b0d2a,#0d0518)}.tab.on{background:linear-gradient(180deg,#e01232,#6d0919);color:#fff6e0}
+.back,.act,.hud button,.cw.bt{border:4px dashed #ffc21a!important;background:radial-gradient(circle at 35% 30%,#3a0f1c,#0d0518 72%)!important;color:#ffc21a;box-shadow:inset 0 0 0 3px #6d0919,inset 0 0 0 5px #0d0518,0 4px 8px rgba(0,0,0,.65)!important}
+.hud #btnWp{border-radius:6px!important}
+.cw.st{border:4px double #ffc21a;background:radial-gradient(circle,rgba(179,18,43,.25),rgba(10,6,16,.7))}
+#over h3,.bar h2{font-family:Georgia,"Times New Roman",serif}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -262,9 +281,13 @@ details.adv summary{cursor:pointer;font-weight:700;padding:6px 0}
           <linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#a86a00"/></linearGradient>
           <linearGradient id="lgR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d0919"/><stop offset=".5" stop-color="#e01232"/><stop offset="1" stop-color="#6d0919"/></linearGradient>
           <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <pattern id="lgP" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#0d0518"/><rect width="1.2" height="8" fill="#ffc21a" opacity=".13"/></pattern>
           <clipPath id="lgT"><text x="230" y="132" text-anchor="middle" font-size="78" font-weight="900" font-family="Georgia,'Times New Roman',serif" letter-spacing="2">COQ D’OR</text></clipPath>
         </defs>
+        <rect x="4" y="10" width="452" height="198" rx="12" fill="url(#lgP)" stroke="#ffc21a" stroke-width="3"/><rect x="11" y="17" width="438" height="184" rx="8" fill="none" stroke="#ffc21a" stroke-opacity=".5"/>
         <g fill="#ffc21a" opacity=".16"><path d="M230 118 L649.0 88.6 L649.0 147.4 Z"/><path d="M230 118 L637.5 219.5 L619.4 275.4 Z"/><path d="M230 118 L586.2 340.5 L551.7 388.0 Z"/><path d="M230 118 L500.0 439.7 L452.5 474.2 Z"/><path d="M230 118 L387.4 507.4 L331.5 525.5 Z"/><path d="M230 118 L259.4 537.0 L200.6 537.0 Z"/><path d="M230 118 L128.5 525.5 L72.6 507.4 Z"/><path d="M230 118 L7.5 474.2 L-40.0 439.7 Z"/><path d="M230 118 L-91.7 388.0 L-126.2 340.5 Z"/><path d="M230 118 L-159.4 275.4 L-177.5 219.5 Z"/><path d="M230 118 L-189.0 147.4 L-189.0 88.6 Z"/><path d="M230 118 L-177.5 16.5 L-159.4 -39.4 Z"/><path d="M230 118 L-126.2 -104.5 L-91.7 -152.0 Z"/><path d="M230 118 L-40.0 -203.7 L7.5 -238.2 Z"/><path d="M230 118 L72.6 -271.4 L128.5 -289.5 Z"/><path d="M230 118 L200.6 -301.0 L259.4 -301.0 Z"/><path d="M230 118 L331.5 -289.5 L387.4 -271.4 Z"/><path d="M230 118 L452.5 -238.2 L500.0 -203.7 Z"/><path d="M230 118 L551.7 -152.0 L586.2 -104.5 Z"/><path d="M230 118 L619.4 -39.4 L637.5 16.5 Z"/></g>
+        <g transform="translate(230 112) rotate(-17) scale(.92)" opacity=".92"><g id="lgGun"><polygon points="-176,-4 -128,-9 -128,9 -170,14" fill="#2a1a12" stroke="#ffc21a" stroke-width="1.4"/><rect x="-128" y="-9" width="170" height="18" rx="3" fill="#14091f" stroke="#ffc21a" stroke-width="1.6"/><rect x="42" y="-5" width="132" height="10" rx="2" fill="#1b1320" stroke="#ffc21a" stroke-width="1.4"/><path d="M60 -5v10M76 -5v10M92 -5v10M108 -5v10M124 -5v10" stroke="#ffc21a" stroke-opacity=".6"/><circle cx="-36" cy="22" r="19" fill="#14091f" stroke="#ffc21a" stroke-width="1.6"/><circle cx="-36" cy="22" r="6" fill="#ffc21a" fill-opacity=".7"/><path d="M-36 3v38M-55 22h38M-49 9l26 26M-49 35l26 -26" stroke="#ffc21a" stroke-opacity=".45"/><rect x="62" y="9" width="9" height="20" rx="2" fill="#2a1a12" stroke="#ffc21a" stroke-width="1.2"/><rect x="-86" y="9" width="10" height="20" rx="2" fill="#2a1a12" stroke="#ffc21a" stroke-width="1.2"/></g></g>
+        <g transform="translate(230 112) scale(-1 1) rotate(-17) scale(.92)" opacity=".92"><use href="#lgGun"/></g>
         <g transform="translate(230 40)"><ellipse cx="0" cy="13" rx="72" ry="11" fill="#0d0518" stroke="#ffc21a" stroke-width="2"/><path d="M-40 13 C-43 -18 -26 -31 0 -31 C26 -31 43 -18 40 13 Z" fill="#14091f" stroke="#ffc21a" stroke-width="2"/><path d="M-41 5 H41 V13 H-41Z" fill="#d21034"/><path d="M-12 -31 C-4 -22 4 -22 12 -31" fill="none" stroke="#ffc21a" stroke-width="1.6"/></g>
         <g font-family="Georgia,'Times New Roman',serif" font-weight="900" text-anchor="middle" font-size="78" letter-spacing="2">
           <text x="234" y="137" fill="#000" opacity=".65">COQ D’OR</text>
@@ -285,7 +308,7 @@ details.adv summary{cursor:pointer;font-weight:700;padding:6px 0}
         <button class="btn" data-go="profile" data-i18n="profile"></button>
         <button class="btn" data-go="settings" data-i18n="settings"></button>
       </nav>
-      <p class="ver">v3.3 — <span data-i18n="offlineReady"></span></p>
+      <p class="ver">v3.8 — <span data-i18n="offlineReady"></span></p>
     </div>
   </section>
 
@@ -329,11 +352,11 @@ details.adv summary{cursor:pointer;font-weight:700;padding:6px 0}
       <div class="bar"><button class="back" data-go="home" aria-label="Back">←</button><h2 data-i18n="settings"></h2></div>
       <div class="panel row"><label for="cbSound" data-i18n="sound"></label><input id="cbSound" type="checkbox"></div>
       <div class="panel row"><label for="cbVib" data-i18n="vibration"></label><input id="cbVib" type="checkbox"></div>
-      <div class="panel row"><label for="rgStick" data-i18n="stick"></label><input id="rgStick" type="range" min="0.7" max="1.5" step="0.1"></div>
       <div class="panel"><label for="slLang" data-i18n="language"></label>
         <select id="slLang"><option value="ht">Kreyòl ayisyen</option><option value="fr">Français</option><option value="en">English</option></select></div>
       <div class="panel row"><label for="cbCam" data-i18n="camRot"></label><input id="cbCam" type="checkbox"></div>
       <button class="btn gold wide" id="btnFs" data-i18n="fsBtn"></button>
+      <button class="btn wide" data-go="ctl" data-i18n="customize"></button>
       <div class="panel"><label for="slQ" data-i18n="quality"></label><select id="slQ"><option value="high" data-i18n="qHigh"></option><option value="low" data-i18n="qLow"></option></select></div>
       <button class="btn danger wide" id="btnReset" data-i18n="reset"></button>
     </div>
@@ -389,6 +412,27 @@ details.adv summary{cursor:pointer;font-weight:700;padding:6px 0}
     </div>
   </section>
 
+  <!-- ===== ÉCRAN : PERSONNALISER LES COMMANDES (aperçu d’une scène de jeu) ===== -->
+  <section class="screen" id="s-ctl">
+    <div class="stage" id="ctlStage">
+      <canvas id="ctlCv"></canvas>
+      <div class="cw st" id="cwLs"><i>✥</i><b data-i18n="ctlMove"></b></div>
+      <div class="cw st" id="cwRs"><i>◎</i><b data-i18n="ctlAim"></b></div>
+      <div class="cw bt" id="cwUse"><i>🚗</i></div>
+      <div class="cw bt" id="cwRl"><i>⟳</i></div>
+      <div class="cw bt" id="cwSw"><i>⇄</i></div>
+      <div class="ctlbar">
+        <button class="back" id="btnCtlBack" aria-label="Back">←</button>
+        <div class="ctlt"><b data-i18n="customize"></b><small data-i18n="ctlHelp"></small></div>
+        <label><span data-i18n="stick"></span><input id="rgStick" type="range" min="0.7" max="1.5" step="0.1"></label>
+        <label><span data-i18n="ctlBtn"></span><input id="rgBtn" type="range" min="0.7" max="1.5" step="0.1"></label>
+        <label><span data-i18n="ctlOp"></span><input id="rgOp" type="range" min="0.3" max="1" step="0.05"></label>
+        <button class="btn" id="btnCtlReset" data-i18n="ctlReset"></button>
+        <button class="btn gold" id="btnCtlDone" data-i18n="ctlDone"></button>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== ÉCRAN : JEU ===== -->
   <section class="screen" id="s-game">
     <canvas id="cv"></canvas>
@@ -396,6 +440,7 @@ details.adv summary{cursor:pointer;font-weight:700;padding:6px 0}
     <button id="btnUse" class="act" aria-label="Machin">🚗</button><button id="btnRl" class="act" aria-label="Rechaje">⟳</button><button id="btnSw" class="act" aria-label="Zam">⇄</button>
     <div id="pause">
       <button class="btn gold" id="btnResume" data-i18n="resume"></button>
+      <button class="btn" id="btnPauseCtl" data-i18n="customize"></button>
       <button class="btn" id="btnQuit" data-i18n="quit"></button>
     </div>
     <div id="over"><h3 id="ovT"></h3><p id="ovS"></p><button class="btn gold" id="btnAgain" data-i18n="again"></button><button class="btn" id="btnQuit2" data-i18n="quit"></button></div>
@@ -439,21 +484,21 @@ const I18N = {
     username:"Non itilizatè", playerId:"ID jwè", copy:"Kopye", copied:"ID kopye", avatar:"Avatar", stats:"Estatistik",
     matches:"Match", wins:"Viktwa", losses:"Defèt", friends:"Zanmi", noClan:"Pa gen klan",
     sound:"Son", vibration:"Vibrasyon", stick:"Gwosè jwystik", language:"Lang", reset:"Efase tout done lokal",
-    resetAsk:"Efase pwofil ak paramèt yo?", resetDone:"Done efase", resume:"Kontinye", quit:"Soti", wave:"Vag", score:"Pwen", win:"OBJEKTIF REYALIZE", lose:"OU TONBE", again:"Rejwe", rotate:"Vire telefòn ou an pozisyon orizontal", hint:"Gòch: mache. Dwat: tire. (Klavye: WASD + sourit)", loadout:"Preparasyon", tChar:"Pèsonaj", tWear:"Rad", tWeapon:"Zam", tMap:"Kat", tMode:"Mòd", quality:"Kalite grafik", qHigh:"Wo", qLow:"Ba (pi rapid)", hostLocal:"Mwen se mèt (mwen kreye sal la)", offerCode:"Kòd òf (voye l bay jwè a)", ansCode:"Kòd repons (kole l isit la)", connect:"Konekte", addPlayer:"Ajoute yon jwè", toRoom:"Ale nan sal la", guestLocal:"Mwen se jwè (mwen rantre)", genAns:"Kreye repons", createRoom:"Kreye sal", capacity:"Kapasite", private:"Sal prive", publicRooms:"Sal piblik", joinCode:"Kòd sal", joinRoom:"Rantre", rejoin:"Rantre ankò", refresh:"Aktyalize", noServer:"Mete adrès sèvè a nan Paramèt pou jwe online.", server:"Adrès sèvè (opsyonèl, wss://...)", connErr:"Pa ka konekte", room:"Sal", ready:"Mwen pare", start:"Kòmanse", leave:"Kite sal la", notReady:"Tout jwè dwe pare", needTwo:"Mòd sa mande 2 jwè omwen", change:"Chanje pèsonaj/zam", lost:"Koneksyon pèdi", closed:"Mèt la fèmen sal la", full:"Sal la plen", clanName:"Non klan", clanDesc2:"Deskripsyon", createClan:"Kreye klan", clanCode:"Kòd envitasyon", joinClan:"Rantre nan klan", leaveClan:"Kite klan", members:"Manm", history:"Istwa match", leader:"Chèf", officer:"Ofisye", member:"Manm", noHist:"Poko gen match", srvNeed:"Ou bezwen sèvè a pou rantre nan yon klan", addFriend:"Ajoute", copied2:"Kopye", draw:"Egalite" },
+    resetAsk:"Efase pwofil ak paramèt yo?", resetDone:"Done efase", resume:"Kontinye", quit:"Soti", wave:"Vag", score:"Pwen", win:"ZAFÈ FINI", lose:"OU TONBE", again:"Rejwe", rotate:"Vire telefòn ou an pozisyon orizontal", hint:"Gòch: mache. Dwat: tire. (Klavye: WASD + sourit)", loadout:"Preparasyon", tChar:"Pèsonaj", tWear:"Rad", tWeapon:"Zam", tMap:"Kat", tMode:"Mòd", quality:"Kalite grafik", qHigh:"Wo", qLow:"Ba (pi rapid)", hostLocal:"Mwen se mèt (mwen kreye sal la)", offerCode:"Kòd òf (voye l bay jwè a)", ansCode:"Kòd repons (kole l isit la)", connect:"Konekte", addPlayer:"Ajoute yon jwè", toRoom:"Ale nan sal la", guestLocal:"Mwen se jwè (mwen rantre)", genAns:"Kreye repons", createRoom:"Kreye sal", capacity:"Kapasite", private:"Sal prive", publicRooms:"Sal piblik", joinCode:"Kòd sal", joinRoom:"Rantre", rejoin:"Rantre ankò", refresh:"Aktyalize", noServer:"Mete adrès sèvè a nan Paramèt pou jwe online.", server:"Adrès sèvè (opsyonèl, wss://...)", connErr:"Pa ka konekte", room:"Sal", ready:"Mwen pare", start:"Kòmanse", leave:"Kite sal la", notReady:"Tout jwè dwe pare", needTwo:"Mòd sa mande 2 jwè omwen", change:"Chanje pèsonaj/zam", lost:"Koneksyon pèdi", closed:"Mèt la fèmen sal la", full:"Sal la plen", clanName:"Non klan", clanDesc2:"Deskripsyon", createClan:"Kreye klan", clanCode:"Kòd envitasyon", joinClan:"Rantre nan klan", leaveClan:"Kite klan", members:"Manm", history:"Istwa match", leader:"Chèf", officer:"Ofisye", member:"Manm", noHist:"Poko gen match", srvNeed:"Ou bezwen sèvè a pou rantre nan yon klan", addFriend:"Ajoute", copied2:"Kopye", draw:"Egalite" },
   fr: { play:"Jouer", profile:"Profil", settings:"Paramètres", offlineReady:"Fonctionne hors ligne", modes:"Modes de jeu",
     solo:"Solo", soloDesc:"Hors ligne, contre des bots", testArena:"Disponible", local:"Local", localDesc:"Même Wi-Fi ou même écran",
     clan:"Clan", clanDesc:"Créer ou rejoindre un clan", stage:"Étape",
     username:"Nom d’utilisateur", playerId:"ID joueur", copy:"Copier", copied:"ID copié", avatar:"Avatar", stats:"Statistiques",
     matches:"Matchs", wins:"Victoires", losses:"Défaites", friends:"Amis", noClan:"Aucun clan",
     sound:"Son", vibration:"Vibration", stick:"Taille du joystick", language:"Langue", reset:"Effacer toutes les données locales",
-    resetAsk:"Effacer le profil et les paramètres ?", resetDone:"Données effacées", resume:"Reprendre", quit:"Quitter", wave:"Vague", score:"Score", win:"OBJECTIF ATTEINT", lose:"TU ES TOMBÉ", again:"Rejouer", rotate:"Tourne ton téléphone en mode paysage", hint:"Gauche : bouger. Droite : tirer. (Clavier : WASD + souris)", loadout:"Préparation", tChar:"Personnage", tWear:"Tenue", tWeapon:"Arme", tMap:"Carte", tMode:"Mode", quality:"Qualité graphique", qHigh:"Élevée", qLow:"Basse (plus rapide)" },
+    resetAsk:"Effacer le profil et les paramètres ?", resetDone:"Données effacées", resume:"Reprendre", quit:"Quitter", wave:"Vague", score:"Score", win:"AFFAIRE CONCLUE", lose:"TU ES TOMBÉ", again:"Rejouer", rotate:"Tourne ton téléphone en mode paysage", hint:"Gauche : bouger. Droite : tirer. (Clavier : WASD + souris)", loadout:"Préparation", tChar:"Personnage", tWear:"Tenue", tWeapon:"Arme", tMap:"Carte", tMode:"Mode", quality:"Qualité graphique", qHigh:"Élevée", qLow:"Basse (plus rapide)" },
   en: { play:"Play", profile:"Profile", settings:"Settings", offlineReady:"Works offline", modes:"Game modes",
     solo:"Solo", soloDesc:"Offline, against bots", testArena:"Available", local:"Local", localDesc:"Same Wi-Fi or same screen",
     clan:"Clan", clanDesc:"Create or join a clan", stage:"Stage",
     username:"Username", playerId:"Player ID", copy:"Copy", copied:"ID copied", avatar:"Avatar", stats:"Statistics",
     matches:"Matches", wins:"Wins", losses:"Losses", friends:"Friends", noClan:"No clan",
     sound:"Sound", vibration:"Vibration", stick:"Joystick size", language:"Language", reset:"Erase all local data",
-    resetAsk:"Erase profile and settings?", resetDone:"Data erased", resume:"Resume", quit:"Quit", wave:"Wave", score:"Score", win:"OBJECTIVE CLEARED", lose:"YOU’RE DOWN", again:"Play again", rotate:"Turn your phone to landscape", hint:"Left: move. Right: shoot. (Keyboard: WASD + mouse)", loadout:"Loadout", tChar:"Character", tWear:"Outfit", tWeapon:"Weapon", tMap:"Map", tMode:"Mode", quality:"Graphics quality", qHigh:"High", qLow:"Low (faster)" }
+    resetAsk:"Erase profile and settings?", resetDone:"Data erased", resume:"Resume", quit:"Quit", wave:"Wave", score:"Score", win:"JOB DONE", lose:"YOU’RE DOWN", again:"Play again", rotate:"Turn your phone to landscape", hint:"Left: move. Right: shoot. (Keyboard: WASD + mouse)", loadout:"Loadout", tChar:"Character", tWear:"Outfit", tWeapon:"Weapon", tMap:"Map", tMode:"Mode", quality:"Graphics quality", qHigh:"High", qLow:"Low (faster)" }
 };
 Object.assign(I18N.ht, { camRot: "Kamera vire ak machin nan", fsBtn: "⛶ Plen ekran", fsNo: "Plen ekran pa disponib sou navigatè sa a", atk: "⚠ ENNMI ATAKE", vehHint: "🚗 = monte / desann machin (touch F). R = rechaje.", reloadT: "RECHAJE" });
 Object.assign(I18N.fr, { hostLocal: "Je suis l’hôte (je crée le salon)", offerCode: "Code d’offre (envoie-le au joueur)", ansCode: "Code réponse (colle-le ici)", connect: "Connecter", addPlayer: "Ajouter un joueur", toRoom: "Aller au salon", guestLocal: "Je suis invité (je rejoins)", genAns: "Créer la réponse", createRoom: "Créer un salon", capacity: "Capacité", private: "Salon privé", publicRooms: "Salons publics", joinCode: "Code du salon", joinRoom: "Rejoindre", rejoin: "Rejoindre à nouveau", refresh: "Actualiser", noServer: "Entre l’adresse du serveur dans les Paramètres pour jouer en ligne.", server: "Adresse du serveur (optionnel, wss://...)", connErr: "Connexion impossible", room: "Salon", ready: "Je suis prêt", start: "Démarrer", leave: "Quitter le salon", notReady: "Tous les joueurs doivent être prêts", needTwo: "Ce mode demande au moins 2 joueurs", change: "Changer personnage/arme", lost: "Connexion perdue", closed: "L’hôte a fermé le salon", full: "Le salon est plein", addFriend: "Ajouter", copied2: "Copié", draw: "Égalité", camRot: "La caméra tourne avec le véhicule", fsBtn: "⛶ Plein écran", fsNo: "Plein écran indisponible sur ce navigateur", atk: "⚠ ENNEMI EN ATTAQUE", vehHint: "🚗 = monter / descendre du véhicule (touche F). R = recharger.", reloadT: "RECHARGEMENT", hint: "Gauche : bouger. Droite : viser et tirer. (Clavier : WASD + souris)" });
@@ -470,7 +515,12 @@ Object.assign(I18N.en, { solo: "Solo", soloDesc: "Play alone against bots. Offli
 Object.assign(I18N.ht, { localDesc: "Jenere yon kòd kout 5 karaktè, voye l bay zanmi w, epi jwe ansanm.", hostNew: "Kreye sal la", codeHelp: "Voye kòd 5 karaktè sa a bay zanmi w.", enterCode: "Antre kòd 5 karaktè a", joinBtn: "Rantre", joining: "N ap chèche sal la…", codeBad: "Kòd la dwe gen 5 karaktè.", noRoom: "Pa jwenn sal la oswa li pa reponn. Verifye kòd la.", sigErr: "Pa ka kreye kòd la. Verifye entènèt ou.", advanced: "Avanse: kòd long (si kòd kout la pa mache)" });
 Object.assign(I18N.fr, { localDesc: "Génère un code court de 5 caractères, envoie-le à un ami et jouez ensemble.", hostNew: "Créer le salon", codeHelp: "Envoie ce code de 5 caractères à ton ami.", enterCode: "Entre le code à 5 caractères", joinBtn: "Rejoindre", joining: "Recherche du salon…", codeBad: "Le code doit avoir 5 caractères.", noRoom: "Salon introuvable ou sans réponse. Vérifie le code.", sigErr: "Impossible de créer le code. Vérifie ta connexion.", advanced: "Avancé : code long (si le code court ne marche pas)" });
 Object.assign(I18N.en, { localDesc: "Generate a short 5-character code, send it to a friend and play together.", hostNew: "Create room", codeHelp: "Send this 5-character code to your friend.", enterCode: "Enter the 5-character code", joinBtn: "Join", joining: "Looking for the room…", codeBad: "The code must be 5 characters.", noRoom: "Room not found or not answering. Check the code.", sigErr: "Can’t create the code. Check your connection.", advanced: "Advanced: long code (if the short code fails)" });
+Object.assign(I18N.ht, { customize: "Pèsonalize kontwòl yo", ctlHelp: "Glise chak bouton kote ou vle sou ekran jwèt la.", ctlMove: "Mache", ctlAim: "Vize / Tire", ctlBtn: "Gwosè bouton", ctlOp: "Opasite", ctlReset: "Reyajiste", ctlDone: "Fini" });
+Object.assign(I18N.fr, { customize: "Personnaliser les commandes", ctlHelp: "Fais glisser chaque bouton où tu veux sur l’écran de jeu.", ctlMove: "Bouger", ctlAim: "Viser / Tirer", ctlBtn: "Taille des boutons", ctlOp: "Opacité", ctlReset: "Réinitialiser", ctlDone: "Terminé" });
+Object.assign(I18N.en, { customize: "Customize controls", ctlHelp: "Drag each button wherever you want on the game screen.", ctlMove: "Move", ctlAim: "Aim / Shoot", ctlBtn: "Button size", ctlOp: "Opacity", ctlReset: "Reset", ctlDone: "Done" });
 const TRX = {
+  "Minisyon": ["Munitions", "Ammo"],
+  "Salon": ["Salon", "Living room"], "Chanm": ["Chambre", "Bedroom"], "Kwizin": ["Cuisine", "Kitchen"], "Boutik": ["Boutique", "Shop"], "Depo": ["Dépôt", "Storage"], "Biwo": ["Bureau", "Office"],
   "Desann kounye a!": ["Descends maintenant !", "Get out now!"],   /* textes de données : kreyòl -> [français, English] */
   "Pistolè": ["Pistolet", "Pistol"], "Mitrayèt": ["Mitraillette", "SMG"], "Fizi chas": ["Fusil à pompe", "Shotgun"], "Fizi asoli": ["Fusil d’assaut", "Assault rifle"], "Snayp": ["Sniper", "Sniper"], "Minigan": ["Minigun", "Minigun"],
   "Lanse-wokèt": ["Lance-roquettes", "Rocket launcher"], "Lanflam": ["Lance-flammes", "Flamethrower"], "Lanse-granad": ["Lance-grenades", "Grenade launcher"], "Revolvè": ["Revolver", "Revolver"],
@@ -478,7 +528,7 @@ const TRX = {
   "5 vag lènmi": ["5 vagues d’ennemis", "5 enemy waves"], "Siviv pi lontan posib": ["Survis le plus longtemps possible", "Survive as long as you can"], "90 segonn, touye pi plis": ["90 secondes, élimine un maximum", "90 seconds, take down as many as you can"],
   "Bat gwo bòs la": ["Bats le gros boss", "Beat the big boss"], "PvP an ekip (miltijwè)": ["PvP en équipe (multijoueur)", "Team PvP (multiplayer)"],
   "Balanse": ["Équilibré", "Balanced"], "Rapid": ["Rapide", "Fast"], "Tank (plis sante)": ["Tank (plus de santé)", "Tank (more health)"], "Tire vit": ["Tire vite", "Fast fire"], "Plis dega": ["Plus de dégâts", "More damage"], "Konplè": ["Polyvalent", "All-round"],
-  "Lannwit": ["Nuit", "Night"], "Bò dlo": ["Bord de l’eau", "Waterfront"], "Jou": ["Jour", "Day"],
+  "Lannwit": ["Nuit", "Night"], "Andedan": ["Intérieur", "Indoor"], "Twalèt": ["Salle de bain", "Bathroom"], "Sal a manje": ["Salle à manger", "Dining room"], "Antre": ["Entrée", "Entry"], "Koridò": ["Couloir", "Hallway"], "Bò dlo": ["Bord de l’eau", "Waterfront"], "Jou": ["Jour", "Day"],
   "Inifòm": ["Uniforme", "Uniform"], "Pantalon": ["Pantalon", "Pants"], "Soulye": ["Chaussures", "Boots"], "Kask / Chapo": ["Casque / Chapeau", "Helmet / Hat"], "Koulè kask": ["Couleur du casque", "Helmet color"], "Vès tak": ["Gilet tactique", "Tactical vest"],
   "Kamouflaj": ["Camouflage", "Camouflage"], "Akseswa": ["Accessoires", "Accessories"], "Po": ["Peau", "Skin"], "Reyajiste tenue a": ["Réinitialiser la tenue", "Reset outfit"], "Wi": ["Oui", "Yes"], "Non": ["Non", "No"],
   "Kask": ["Casque", "Helmet"], "Beret": ["Béret", "Beret"], "Boni": ["Chapeau de brousse", "Boonie"], "Kèt": ["Casquette", "Cap"], "Bandana": ["Bandana", "Bandana"], "Okenn": ["Aucun", "None"],
@@ -506,7 +556,7 @@ const Store = {
   defaults() {
     return {
       profile: { name: "Jwè" + (100 + Math.floor(Math.random() * 900)), id: genId(), avatar: 0, char: 0, weapon: 0, map: 0, mode: 0, look: {}, created: Date.now() },
-      settings: { sound: true, vibration: true, lang: "ht", stick: 1, quality: "high" },
+      settings: { sound: true, vibration: true, lang: "ht", stick: 1, quality: "high", btn: 1, op: .85, ctl: null },
       stats: { matches: 0, wins: 0, losses: 0 },
       friends: [],      /* Étape 3+ : liste d’amis locale */
       rejoin: null
@@ -557,10 +607,12 @@ const AVATARS = [0, 1, 2, 3, 4, 5];   /* indices des personnages (CHARS) */
 const UI = {
   cur: "home",
   show(id) {
+    const prev = this.cur;
     $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + id));
     this.cur = id;
     if (id === "profile") this.fillProfile();
     if (id === "settings") this.fillSettings();
+    if (id === "ctl") { Ctl.from = prev === "game" ? "game" : "settings"; Ctl.open(); }
     if (id === "room") Room.draw();
   },
   fillProfile() {
@@ -620,7 +672,7 @@ const UI = {
    twin-stick tactile, changement d’arme en jeu, 4 modes.
    ========================================================= */
 let WW = 2400, HH = 1500; const WW0 = 2400, HH0 = 1500, VW = 960, VH = 540;   /* monde (variable selon la carte) / fenêtre logique du HUD */
-const MSZ = [2.4, 2.0, 2.0, 2.2, 2.6, 2.4, 2.6, 2.2, 2.0, 2.0];   /* taille de chaque environnement (x la base) */
+const MSZ = [3.2, 2.7, 2.2, 3.0, 2.4, 3.2, 3.4, 3.0, 2.0, 2.7];   /* taille de chaque environnement (x la base) */
 function setWorld(i) { const k = MSZ[i] || 2; WW = Math.round(WW0 * k); HH = Math.round(HH0 * k); return k; }
 const SKIN3 = ["#7b4a2a", "#a0643a", "#5c3317"];
 function lockLandscape() {   /* plein écran + paysage sur téléphone */
@@ -681,16 +733,16 @@ const MODES = [
 
 /* ----- Cartes (10) : pat 0 asfalt, 1 sab, 2 zèb, 3 kare, 4 rizyè, 5 brik ----- */
 const MAPS = [
-  { n: "Downtown Atlas",   base: "#1d2b4a", alt: "#26375f", pat: 0, k: "bbvvc",   cols: ["#d21034", "#12a39a", "#f6b800", "#3b5bdb", "#ff7a2f"], cnt: 6, seed: 11 },
+  { n: "Downtown Atlas", ent: 10,   base: "#1d2b4a", alt: "#26375f", pat: 0, k: "bbvvc",   cols: ["#d21034", "#12a39a", "#f6b800", "#3b5bdb", "#ff7a2f"], cnt: 6, seed: 11 },
   { n: "Sol Marina",      base: "#e8cf94", alt: "#dcbf7e", pat: 1, k: "tttrc",  cols: ["#2f9e44", "#37b24d"], cnt: 9, seed: 23, edge: "#2ab7ca" },
-  { n: "Fort Granite",  base: "#6d7280", alt: "#5f6472", pat: 5, k: "rrbc",   cols: ["#8a8f9c", "#a4a9b5"], cnt: 8, seed: 35 },
-  { n: "North Bazaar",       base: "#a9744a", alt: "#9a663f", pat: 1, k: "cccvb",   cols: ["#d21034", "#f6b800", "#12a39a", "#ff7a2f"], cnt: 10, seed: 47 },
-  { n: "Jade Valley",  base: "#5fae4a", alt: "#4f9a3d", pat: 4, k: "tcr",    cols: ["#2b8a3e", "#8a6d3b"], cnt: 6, seed: 59 },
-  { n: "Neon Night",     base: "#0d1330", alt: "#141b45", pat: 3, k: "bbvc",    cols: ["#ff2d95", "#00b8d9", "#7c4dff"], cnt: 7, seed: 61, night: 1 },
+  { n: "Granite Manor", indoor: 1,  base: "#6d7280", alt: "#5f6472", pat: 5, k: "rrbc",   cols: ["#8a8f9c", "#a4a9b5"], cnt: 8, seed: 35 },
+  { n: "North Bazaar", ent: 10,       base: "#a9744a", alt: "#9a663f", pat: 1, k: "cccvb",   cols: ["#d21034", "#f6b800", "#12a39a", "#ff7a2f"], cnt: 10, seed: 47 },
+  { n: "Jade Residence", indoor: 1,  base: "#5fae4a", alt: "#4f9a3d", pat: 4, k: "tcr",    cols: ["#2b8a3e", "#8a6d3b"], cnt: 6, seed: 59 },
+  { n: "Neon Night", ent: 10,     base: "#0d1330", alt: "#141b45", pat: 3, k: "bbvc",    cols: ["#ff2d95", "#00b8d9", "#7c4dff"], cnt: 7, seed: 61, night: 1 },
   { n: "Amber Ridge",         base: "#7a8f3a", alt: "#6b7f2f", pat: 2, k: "ttrc",   cols: ["#3f6b1f", "#5a8a2a"], cnt: 9, seed: 73 },
-  { n: "Steel Docks",          base: "#4a5b6d", alt: "#3f4f60", pat: 3, k: "ccbvc",   cols: ["#c0392b", "#2980b9", "#f39c12"], cnt: 9, seed: 85, edge: "#1f6f9a" },
-  { n: "Oka Ruins",           base: "#c8b07a", alt: "#b89c66", pat: 5, k: "rrbb",   cols: ["#9c8458", "#b59a68"], cnt: 7, seed: 97 },
-  { n: "Festa Plaza",   base: "#3d1d5c", alt: "#4b2570", pat: 3, k: "bvcc",    cols: ["#ff7a2f", "#f6b800", "#d21034", "#12a39a"], cnt: 8, seed: 109, fest: 1 }
+  { n: "Steel Docks", ent: 10,          base: "#4a5b6d", alt: "#3f4f60", pat: 3, k: "ccbvc",   cols: ["#c0392b", "#2980b9", "#f39c12"], cnt: 9, seed: 85, edge: "#1f6f9a" },
+  { n: "Oka Villa", indoor: 1,           base: "#c8b07a", alt: "#b89c66", pat: 5, k: "rrbb",   cols: ["#9c8458", "#b59a68"], cnt: 7, seed: 97 },
+  { n: "Festa Plaza", ent: 10,   base: "#3d1d5c", alt: "#4b2570", pat: 3, k: "bvcc",    cols: ["#ff7a2f", "#f6b800", "#d21034", "#12a39a"], cnt: 8, seed: 109, fest: 1 }
 ];
 const MX = [   /* routes, trafic, motos et ambiance de chaque environnement */
   { rd: "#262932", rl: "#f2c94c", sw: "#6c707c", cars: 8, parked: 6, bikes: 2, rh: 3, rv: 3, amb: "city" },
@@ -771,7 +823,19 @@ function drawWall(g, r) {
   }
 }
 /* ----- Armes réalistes : silhouettes détaillées (repère : x = direction du tir) ----- */
-function drawGun(g, k, T) {
+function drawGun(g, k, T) {   /* arme de base + détails : rails, douilles, lueur de lunette, bande de munitions… */
+  drawGunBase(g, k, T);
+  const HL = "rgba(255,255,255,.35)", DK = "#0b0d11", R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  if (k === "pistol") { for (let i = 0; i < 3; i++) R(9 + i * 2.4, -3.6, .9, 4.6, DK); R(21.5, -4.6, 1.2, 1.2, "#ff5a3c"); }
+  else if (k === "smg") { for (let i = 0; i < 3; i++) { g.fillStyle = DK; g.beginPath(); g.arc(29 + i * 2.4, -.2, .8, 0, 7); g.fill(); } R(14, -3.3, 5, 1.2, DK); R(-1, 1, 6, 1, "#555b66"); }
+  else if (k === "shotgun") { for (let i = 0; i < 3; i++) R(10 + i * 2.6, 3.4, 1.8, 4.2, "#c1272d"); R(10, 3.1, 8, .8, HL); }
+  else if (k === "rifle") { for (let i = 0; i < 6; i++) R(9 + i * 2.6, -4.3, 1.2, 1, DK); g.fillStyle = "rgba(255,80,60," + (.5 + .4 * Math.sin(T * 5)) + ")"; g.beginPath(); g.arc(11.4, -5.6, 1.1, 0, 7); g.fill(); g.strokeStyle = "rgba(0,0,0,.5)"; g.lineWidth = 1; g.beginPath(); g.moveTo(-5, 2); g.quadraticCurveTo(10, 14, 30, 4); g.stroke(); }
+  else if (k === "sniper") { g.fillStyle = "rgba(255,255,255,.55)"; g.fillRect(13 + ((T * 18) % 30), -9.3, 1.6, 4); g.fillStyle = "#666"; g.beginPath(); g.arc(1.5, -5.6, 1.7, 0, 7); g.fill(); R(2, -6.4, 4, 1.6, "#666"); }
+  else if (k === "minigun") { g.fillStyle = "#c9a227"; for (let i = 0; i < 7; i++) g.fillRect(-4 - ((T * 30 + i * 4) % 28), 6.4 + Math.sin(i) * .6, 2.6, 1.7); }
+  else if (k === "rocket") { g.fillStyle = "#d21034"; g.beginPath(); g.moveTo(44, -3); g.lineTo(52, 0); g.lineTo(44, 3); g.fill(); R(20, -6.5, 6, 1.2, HL); }
+  else if (k === "flame") { g.fillStyle = "rgba(90,170,255," + (.7 + .3 * Math.sin(T * 25)) + ")"; g.beginPath(); g.arc(41, 0, 2 + Math.abs(Math.sin(T * 20)), 0, 7); g.fill(); }
+}
+function drawGunBase(g, k, T) {
   const M = "#2a2d34", M2 = "#3d424c", HL = "rgba(255,255,255,.22)", WD = "#7a4a24", BL = "#111318";
   const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
   const P = (c, p) => { g.fillStyle = c; g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fill(); };
@@ -804,6 +868,7 @@ function drawPerson(g, e, L, wp, sc) {   /* soldat réaliste : ombres, contours,
   g.fillStyle = L.pants || "#3d4a2c"; g.fillRect(-7, 3 + s * .6, 5, 8); g.fillRect(2, 3 - s * .6, 5, 8);
   g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(-7, 3 + s * .6, 1.5, 8); g.fillRect(2, 3 - s * .6, 1.5, 8); g.fillStyle = "rgba(0,0,0,.4)"; g.fillRect(-7, 5.5 + s * .6, 5, 2.5); g.fillRect(2, 5.5 - s * .6, 5, 2.5);
   g.fillStyle = bo; g.fillRect(-8, 10 + s * .6, 7.5, 4.5); g.fillRect(.5, 10 - s * .6, 7.5, 4.5);
+  g.fillStyle = "#08080a"; g.fillRect(-8.5, 14 + s * .6, 8.5, 1.4); g.fillRect(0, 14 - s * .6, 8.5, 1.4); g.fillStyle = "rgba(255,255,255,.28)"; g.fillRect(-5, 10.6 + s * .6, 3, .9); g.fillRect(3.5, 10.6 - s * .6, 3, .9);
   g.translate(0, bob);
   if (L.pack) { g.fillStyle = L.pc || "#2f3626"; g.fillRect(-fx * 10 - 4, -12, 8, 15); g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(-fx * 10 - 4, -5, 8, 2); }
   g.fillStyle = sh; g.beginPath(); g.ellipse(0, -3, 10.5, 11.5, 0, 0, 7); g.fill(); g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 1.2; g.stroke();
@@ -811,6 +876,11 @@ function drawPerson(g, e, L, wp, sc) {   /* soldat réaliste : ombres, contours,
   if (L.camo) { g.fillStyle = "rgba(0,0,0,.24)"; for (const q of [[-5, -8, 3.5], [4, -3, 3], [-3, 3, 3], [6, -9, 2.5], [-7, -1, 2]]) { g.beginPath(); g.arc(q[0], q[1], q[2], 0, 7); g.fill(); } }
   if (L.vest) { g.fillStyle = L.vc || "#2b2f26"; g.fillRect(-8.5, -11, 17, 15); g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(-7, -1, 5.5, 4.5); g.fillRect(1.5, -1, 5.5, 4.5); g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(-8.5, 2, 17, 1.5); }
   g.fillStyle = "#15130f"; g.fillRect(-9.5, 4, 19, 2.6); g.fillStyle = "#b8a35a"; g.fillRect(-1.8, 4, 3.6, 2.6);
+  g.fillStyle = "#2b2f26"; g.fillRect(-9.8, 3.4, 5.2, 5.4); g.fillRect(4.6, 3.4, 5.2, 5.4); g.fillStyle = "rgba(255,255,255,.14)"; g.fillRect(-9.8, 3.4, 5.2, 1.2); g.fillRect(4.6, 3.4, 5.2, 1.2); g.fillStyle = "#9aa0aa"; g.fillRect(-1, 6.8, 1.6, 4.5);
+  if (L.vest) { g.fillStyle = "rgba(0,0,0,.4)"; g.fillRect(-10.5, -12.5, 5.5, 3); g.fillRect(5, -12.5, 5.5, 3); g.fillStyle = "rgba(255,255,255,.2)"; g.fillRect(-10.5, -12.5, 5.5, 1); g.fillRect(5, -12.5, 5.5, 1); }
+  g.fillStyle = "#2b2f26"; g.fillRect(-9, 6.5, 5, 5); g.fillRect(4.5, 6.5, 5, 5); g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(-9, 6.5, 5, 1.2); g.fillRect(4.5, 6.5, 5, 1.2);
+  g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(-10.5, -12, 4, 3); g.fillRect(6.5, -12, 4, 3); g.fillStyle = "#ffc21a"; g.fillRect(-9.5, -11.2, 2, .8); g.fillRect(7.5, -11.2, 2, .8);
+  g.strokeStyle = "#c9c9d6"; g.lineWidth = .8; g.beginPath(); g.moveTo(-3, -12); g.lineTo(0, -6); g.lineTo(3, -12); g.stroke(); g.fillStyle = "#d9d9e6"; g.fillRect(-1.2, -6.5, 2.4, 3);
   if (!L.civ) { g.fillStyle = "#262a21"; g.fillRect(-8.5, 4, 3.6, 3.6); g.fillRect(4.9, 4, 3.6, 3.6); g.fillStyle = L.patch || "#d21034"; g.fillRect(-10.4, -9.5, 3, 3.4); g.fillStyle = "#e8e4d8"; g.fillRect(-10.4, -8, 3, .9); }
   const shx = 0, shy = -3; g.lineCap = "round";
   if (wp) {
@@ -836,9 +906,11 @@ function drawPerson(g, e, L, wp, sc) {   /* soldat réaliste : ombres, contours,
     if (L.civ) { g.strokeStyle = sk; g.lineWidth = 3.6; g.beginPath(); g.moveTo(-10.4, -1); g.lineTo(-11, 3 + sw); g.moveTo(10.4, -1); g.lineTo(11, 3 - sw); g.stroke(); }
     g.fillStyle = sk; g.beginPath(); g.arc(-11, 4 + sw, 2, 0, 7); g.arc(11, 4 - sw, 2, 0, 7); g.fill();
   }
+  g.fillStyle = sk; g.fillRect(-2.8, -11.5, 5.6, 4); g.beginPath(); g.ellipse(-8.7, -18, 1.9, 2.7, 0, 0, 7); g.ellipse(8.7, -18, 1.9, 2.7, 0, 0, 7); g.fill(); g.fillStyle = "rgba(0,0,0,.16)"; g.fillRect(-2.8, -11.5, 5.6, 1.6);
   g.fillStyle = sk; g.beginPath(); g.arc(0, -18, 9, 0, 7); g.fill();
   g.fillStyle = "rgba(0,0,0,.14)"; g.beginPath(); g.arc(0, -18, 9, .2, 2.9); g.fill();
-  g.fillStyle = "#e9e2d6"; g.fillRect(fx * 3.6 - 1.8, -19, 3.6, 3); g.fillStyle = "#14161c"; g.fillRect(fx * 4.4 - .8, -18.5, 1.8, 2.2);
+  if (((T * .7 + (e.x || 0) * .013) % 3.2) > 3.07) { g.fillStyle = "#14161c"; g.fillRect(fx * 3.6 - 1.8, -17.8, 3.6, 1); }   /* clignement */
+  else { g.fillStyle = "#e9e2d6"; g.fillRect(fx * 3.6 - 1.8, -19, 3.6, 3); g.fillStyle = "#14161c"; g.fillRect(fx * 4.4 - .8, -18.5, 1.8, 2.2); }
   g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(fx * 3.6 - 2.2, -21, 4.4, 1.1); g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(fx * 7 - 1, -17, 2, 3);
   if (L.beard) { g.fillStyle = "rgba(20,14,10,.75)"; g.beginPath(); g.arc(0, -16.5, 8, .15, 2.99); g.fill(); }
   g.fillStyle = hc;
@@ -883,7 +955,163 @@ const angD = (t, a) => ((t - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * 
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath(); }
 
 /* ----- Génération du monde : routes, obstacles, point de départ ----- */
+/* ----- Plans d’architecte : maisons où l’on peut entrer + grandes maisons qui remplissent toute la carte ----- */
+function mkPlan(r, id, R, o) {   /* pièces (découpage récursif), portes, passages sans porte, fenêtres, meubles */
+  const X = r.x, Y = r.y, W = r.w, Hh = r.h, tE = o.tE, tI = o.tI, dw = o.dw, iw = [], doors = [], furn = [], loot = [], win = [], leaves = [], cuts = [];
+  const wl = (x, y, w, h) => { if (w > .5 && h > .5) iw.push({ x, y, w, h, k: "iw", c: "#fff" }); };
+  const split = (x, y, w, h, d) => {
+    const cV = w >= 2 * o.minW + tI, cH = h >= 2 * o.minH + tI;
+    if (d > 7 || (!cV && !cH) || w * h < o.tgt * (.85 + R() * .6)) { leaves.push({ x, y, w, h }); return; }
+    if (cV && (!cH || w / h > 1.2 || (w / h > .85 && R() < .5))) {
+      const cx = x + o.minW + (w - 2 * o.minW - tI) * (.25 + R() * .5); cuts.push({ v: 1, x: cx, y, w: tI, h });
+      split(x, y, cx - x, h, d + 1); split(cx + tI, y, x + w - cx - tI, h, d + 1);
+    } else {
+      const cy = y + o.minH + (h - 2 * o.minH - tI) * (.25 + R() * .5); cuts.push({ v: 0, x, y: cy, w, h: tI });
+      split(x, y, w, cy - y, d + 1); split(x, cy + tI, w, y + h - cy - tI, d + 1);
+    }
+  };
+  split(X + tE, Y + tE, W - 2 * tE, Hh - 2 * tE, 0);
+  const rmAt = (px, py) => leaves.findIndex(l => px >= l.x && px <= l.x + l.w && py >= l.y && py <= l.y + l.h);
+  for (const c of cuts) {   /* cloisons : 1 ou 2 ouvertures (porte qui bat, ou passage libre) */
+    const len = c.v ? c.h : c.w, base = c.v ? c.y : c.x, want = len > o.long ? 2 : 1, gaps = [];
+    for (let k = 0; k < want; k++) {
+      let best = null;
+      for (let t = 0; t < 40 && !best; t++) {
+        const g0 = base + 26 + R() * Math.max(1, len - 52 - dw), g1 = g0 + dw, gm = (g0 + g1) / 2, e = 16;
+        if (gaps.some(q => g0 < q[1] + 20 && g1 > q[0] - 20)) continue;
+        const pt = (side, a) => c.v ? rmAt(side < 0 ? c.x - e : c.x + tI + e, a) : rmAt(a, side < 0 ? c.y - e : c.y + tI + e);
+        const A = [pt(-1, g0 + 6), pt(-1, g1 - 6), pt(-1, gm)], B = [pt(1, g0 + 6), pt(1, g1 - 6), pt(1, gm)], strict = t < 28;
+        if (A[2] < 0 || B[2] < 0 || (strict && (A[0] !== A[2] || A[1] !== A[2] || B[0] !== B[2] || B[1] !== B[2]))) continue;
+        best = { g0, g1, ra: A[2], rb: B[2] };
+      }
+      if (best) gaps.push([best.g0, best.g1, best]);
+    }
+    gaps.sort((a, b) => a[0] - b[0]);
+    let cur = base; const end = base + len;
+    for (const [g0, g1, b] of gaps) {
+      if (c.v) wl(c.x, cur, tI, g0 - cur); else wl(cur, c.y, g0 - cur, tI);
+      cur = g1;
+      const s = R() < .5 ? 1 : -1, open = R() < .45, mx = c.x + tI / 2, my = c.y + tI / 2;
+      const d = c.v ? { hx: mx, hy: g0, a0: Math.PI / 2, a1: s > 0 ? 0 : Math.PI, len: dw, cx: mx, cy: (g0 + g1) / 2, nx: 1, ny: 0 } : { hx: g0, hy: my, a0: 0, a1: s > 0 ? Math.PI / 2 : -Math.PI / 2, len: dw, cx: (g0 + g1) / 2, cy: my, nx: 0, ny: 1 };
+      d.open = open; d.ra = b.ra; d.rb = b.rb; doors.push(d);
+    }
+    if (c.v) wl(c.x, cur, tI, end - cur); else wl(cur, c.y, end - cur, tI);
+  }
+  wl(X, Y, W, tE); wl(X, Y, tE, Hh); wl(X + W - tE, Y, tE, Hh);
+  let dx = X + W / 2;
+  if (o.entry) {   /* porte d’entrée côté route */
+    const ey = Y + Hh - tE - 20, free = x => { const a = rmAt(x - dw / 2 - 6, ey); return a >= 0 && a === rmAt(x + dw / 2 + 6, ey); };
+    for (let k = 0; k < 60 && !free(dx); k++) dx = X + W / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 10;
+    wl(X, Y + Hh - tE, dx - dw / 2 - X, tE); wl(dx + dw / 2, Y + Hh - tE, X + W - dx - dw / 2, tE);
+    doors.push({ hx: dx - dw / 2, hy: Y + Hh - tE / 2, a0: 0, a1: -Math.PI / 2, len: dw, cx: dx, cy: Y + Hh - tE / 2, nx: 0, ny: -1, ra: -1, rb: rmAt(dx, ey), ent: 1 });
+  } else wl(X, Y + Hh - tE, W, tE);
+  /* noms des pièces */
+  const rooms = leaves.map((l, i) => Object.assign({ i, a: l.w * l.h }, l)), order = rooms.slice().sort((a, b) => b.a - a.a), med = order[(order.length / 2) | 0].a, shop = o.st === 4;
+  for (const rm of rooms) { const asp = Math.max(rm.w / rm.h, rm.h / rm.w), mn = Math.min(rm.w, rm.h); rm.n = asp > 2.7 && mn < o.hall ? "Koridò" : rm.a < med * .5 && mn < o.bath ? "Twalèt" : null; }
+  const pool = shop ? ["Boutik", "Depo", "Biwo", "Depo", "Biwo"] : ["Salon", "Kwizin", "Sal a manje", "Chanm", "Chanm", "Biwo", "Chanm", "Chanm"]; let kk = 0;
+  for (const rm of order) if (!rm.n) rm.n = pool[Math.min(kk++, pool.length - 1)] === "Biwo" && kk > 6 ? "Chanm" : pool[Math.min(kk - 1 < 0 ? 0 : kk - 1, pool.length - 1)];
+  if (!o.entry) { const er = rmAt(X + W / 2, Y + Hh - tE - 30); if (er >= 0 && rooms[er].n !== "Salon") rooms[er].n = "Antre"; }
+  /* navigation entre pièces (pour les bots) */
+  const nR = rooms.length, adj = rooms.map(() => []);
+  doors.forEach((d, i) => { if (d.ra >= 0 && d.rb >= 0) { adj[d.ra].push([d.rb, i]); adj[d.rb].push([d.ra, i]); } });
+  const nav = rooms.map((_, a) => { const first = Array(nR).fill(-1), seen = Array(nR).fill(false), q = [a]; seen[a] = true; while (q.length) { const u = q.shift(); for (const [v, di] of adj[u]) if (!seen[v]) { seen[v] = true; first[v] = u === a ? di : first[u]; q.push(v); } } return first; });
+  /* fenêtres sur les murs extérieurs */
+  const wn = (x, y, w, h, hz) => win.push({ x, y, w, h, hz }), cnt = len => Math.max(len >= 70 ? 1 : 0, Math.floor(len / o.wsp));
+  for (const rm of rooms) {
+    if (rm.x - X < tE + 3) { const n = cnt(rm.h); for (let i = 0; i < n; i++) wn(X, rm.y + (i + .5) * rm.h / n - 25, tE, 50, 0); }
+    if (X + W - rm.x - rm.w < tE + 3) { const n = cnt(rm.h); for (let i = 0; i < n; i++) wn(X + W - tE, rm.y + (i + .5) * rm.h / n - 25, tE, 50, 0); }
+    if (rm.y - Y < tE + 3) { const n = cnt(rm.w); for (let i = 0; i < n; i++) wn(rm.x + (i + .5) * rm.w / n - 25, Y, 50, tE, 1); }
+    if (Y + Hh - rm.y - rm.h < tE + 3) { const n = cnt(rm.w); for (let i = 0; i < n; i++) { const x0 = rm.x + (i + .5) * rm.w / n - 25; if (o.entry && Math.abs(x0 + 25 - dx) < dw + 30) continue; wn(x0, Y + Hh - tE, 50, tE, 1); } }
+  }
+  /* meubles */
+  const s = o.fs, F = (t, x, y, w, h) => furn.push({ t, x, y, w: Math.max(8, w), h: Math.max(8, h) });
+  for (const rm of rooms) {
+    const rx = rm.x, ry = rm.y, rw = rm.w, rh = rm.h, p = 10 * s; if (rw < 56 || rh < 46) continue;
+    switch (rm.n) {
+      case "Salon": F("rug", rx + rw * .22, ry + rh * .3, rw * .56, rh * .42); F("sofa", rx + p, ry + p, Math.min(rw * .6, 74 * s), 26 * s); F("table", rx + rw / 2 - 17 * s, ry + rh * .45, 34 * s, 22 * s); F("tv", rx + rw * .3, ry + rh - p - 6 * s, Math.min(rw * .4, 50 * s), 6 * s); if (rw > 120) F("plant", rx + rw - p - 14 * s, ry + p, 14 * s, 14 * s); break;
+      case "Kwizin": F("kit", rx + p, ry + p, rw - 2 * p, 20 * s); if (rh > 90 * s) F("table", rx + rw / 2 - 26 * s, ry + rh * .55, 52 * s, 30 * s); break;
+      case "Sal a manje": F("table", rx + rw / 2 - Math.min(rw * .3, 60 * s), ry + rh / 2 - 18 * s, Math.min(rw * .6, 120 * s), 36 * s); F("shelf", rx + p, ry + p, Math.min(rw - 2 * p, 60 * s), 12 * s); break;
+      case "Chanm": F("bed", rx + rw / 2 - 26 * s, ry + p, 52 * s, Math.min(66 * s, rh - 2 * p)); F("wardrobe", rx + rw - p - 36 * s, ry + rh - p - 14 * s, 36 * s, 14 * s); F("shelf", rx + p, ry + rh - p - 12 * s, 24 * s, 12 * s); break;
+      case "Twalèt": F("toilet", rx + p, ry + p, 14 * s, 18 * s); F("sink", rx + rw - p - 16 * s, ry + p, 16 * s, 14 * s); if (rh > 70 * s) F("tub", rx + p, ry + rh - p - 24 * s, Math.min(rw - 2 * p, 60 * s), 24 * s); break;
+      case "Biwo": F("desk", rx + rw / 2 - 22 * s, ry + p, 44 * s, 18 * s); F("shelf", rx + p, ry + rh - p - 12 * s, Math.min(rw - 2 * p, 50 * s), 12 * s); break;
+      case "Boutik": for (let i = 0; i < 3; i++) F("shelf", rx + p, ry + p + i * Math.max(30, rh / 3.4), rw - 2 * p, 10); F("desk", rx + rw - p - 40, ry + rh - p - 16, 40, 16); break;
+      case "Depo": F("crate", rx + p, ry + p, 20, 20); F("crate", rx + p + 26, ry + p, 20, 20); F("shelf", rx + rw - p - 12, ry + p, 12, Math.max(20, rh - 2 * p)); break;
+      case "Antre": F("plant", rx + p, ry + p, 14 * s, 14 * s); F("sofa", rx + rw - p - 50 * s, ry + p, 50 * s, 20 * s); break;
+    }
+    switch (rm.n) {   /* objets en plus */
+      case "Salon": if (rw > 110 * s) { F("lamp", rx + p, ry + rh - p - 12 * s, 12 * s, 12 * s); F("bookcase", rx + rw - p - 12 * s, ry + rh * .35, 12 * s, Math.min(60 * s, rh * .4)); } F("chair", rx + rw * .12, ry + rh * .5, 18 * s, 18 * s); break;
+      case "Kwizin": F("fridge", rx + rw - p - 22 * s, ry + rh - p - 22 * s, 22 * s, 22 * s); break;
+      case "Chanm": F("night", rx + rw / 2 - 40 * s, ry + p, 12 * s, 12 * s); F("night", rx + rw / 2 + 28 * s, ry + p, 12 * s, 12 * s); F("lamp", rx + p, ry + p, 10 * s, 10 * s); break;
+      case "Sal a manje": F("plant", rx + rw - p - 14 * s, ry + rh - p - 14 * s, 14 * s, 14 * s); break;
+      case "Biwo": F("chair", rx + rw / 2 - 8 * s, ry + p + 22 * s, 16 * s, 16 * s); F("plant", rx + rw - p - 12 * s, ry + p, 12 * s, 12 * s); break;
+      case "Twalèt": if (rw > 70 * s) F("washer", rx + rw - p - 20 * s, ry + rh - p - 20 * s, 20 * s, 20 * s); break;
+      case "Koridò": F("rug", rx + rw * .15, ry + rh * .3, rw * .7, rh * .4); break;
+    }
+  }
+  const lootRooms = rooms.filter(q => q.n !== "Koridò" && q.n !== "Twalèt");
+  for (let k = 0; k < o.loot && lootRooms.length; k++) { const q = lootRooms[(k * 5 + 1) % lootRooms.length]; loot.push({ id: id * 100 + k, x: q.x + q.w * (.25 + .5 * R()), y: q.y + q.h * (.62 + .25 * R()), k: ["med", "cash", "ammo"][k % 3] }); }
+  return { id, r, x: X, y: Y, w: W, h: Hh, dx, dw, iw, doors, rooms, furn, loot, win, nav, rv: 0, st: o.st, sc: o.sc, tE };
+}
+function mkHouse(r, id, R, st) { return mkPlan(r, id, R, { tE: 11, tI: 7, dw: 46, minW: 84, minH: 70, tgt: r.w * r.h / 3.4, fs: 1, sc: 14, hall: 64, bath: 90, long: 99999, wsp: 120, entry: 1, loot: 3, st }); }
+function genManor(m) {   /* toute la carte = une grande maison (murs extérieurs = limites de la carte) */
+  const R = rng(m.seed), H = mkPlan({ x: 0, y: 0, w: WW, h: HH }, 0, R, { tE: 22, tI: 12, dw: 76, minW: 380, minH: 330, tgt: WW * HH / 24, fs: 2, sc: 28, hall: 260, bath: 420, long: 700, wsp: 210, entry: 0, loot: 15, st: 0 });
+  H.full = 1; H.rv = 1;
+  const big = H.rooms.find(q => q.n === "Salon") || H.rooms[0];
+  return { roads: [], walls: H.iw.slice(), ix: [], spawn: { x: big.x + big.w / 2, y: big.y + big.h / 2 }, rw: 170, top: 0, hs: [], vs: [], houses: [H], indoor: 1 };
+}
+function drawFurn(g, f) {   /* meubles au trait noir sur fond blanc, comme sur un plan d’architecte */
+  const { x, y, w, h } = f, hz = w >= h; g.beginPath();
+  const R = (a, b, c, d) => g.rect(a, b, c, d);
+  if (f.t === "bed") { R(x, y, w, h); g.fill(); g.stroke(); g.strokeRect(x + w * .08, y + h * .05, w * .38, h * .2); g.strokeRect(x + w * .54, y + h * .05, w * .38, h * .2); g.beginPath(); g.moveTo(x, y + h * .3); g.lineTo(x + w, y + h * .3); g.stroke(); }
+  else if (f.t === "sofa") { R(x, y, w, h); g.fill(); g.stroke(); g.beginPath(); if (hz) { g.moveTo(x, y + h * .35); g.lineTo(x + w, y + h * .35); for (let i = 1; i < 3; i++) { g.moveTo(x + w * i / 3, y + h * .35); g.lineTo(x + w * i / 3, y + h); } } else { g.moveTo(x + w * .35, y); g.lineTo(x + w * .35, y + h); } g.stroke(); }
+  else if (f.t === "table") { R(x, y, w, h); g.fill(); g.stroke(); if (w > 30) for (const [cx, cy] of [[x + w * .25, y - 6], [x + w * .75, y - 6], [x + w * .25, y + h + 1], [x + w * .75, y + h + 1]]) g.strokeRect(cx - 4, cy, 8, 5); }
+  else if (f.t === "kit") { R(x, y, w, h); g.fill(); g.stroke(); const n = 4, rr = Math.min(h * .2, 4); g.beginPath(); for (let i = 0; i < n; i++) g.arc(x + w * .12 + (i % 2) * rr * 3, y + h * .3 + (i > 1 ? rr * 2.6 : 0), rr, 0, 7); g.stroke(); g.strokeRect(x + w * .62, y + h * .15, w * .26, h * .7); g.beginPath(); g.arc(x + w * .75, y + h * .5, Math.min(w * .05, h * .15), 0, 7); g.stroke(); }
+  else if (f.t === "shelf" || f.t === "wardrobe") { R(x, y, w, h); g.fill(); g.stroke(); g.beginPath(); if (f.t === "wardrobe") { g.moveTo(x, y); g.lineTo(x + w, y + h); g.moveTo(x + w, y); g.lineTo(x, y + h); } else { const n = Math.max(2, Math.floor((hz ? w : h) / 14)); for (let k = 1; k < n; k++) { if (hz) { g.moveTo(x + k * w / n, y); g.lineTo(x + k * w / n, y + h); } else { g.moveTo(x, y + k * h / n); g.lineTo(x + w, y + k * h / n); } } } g.stroke(); }
+  else if (f.t === "crate") { R(x, y, w, h); g.moveTo(x, y); g.lineTo(x + w, y + h); g.moveTo(x + w, y); g.lineTo(x, y + h); g.fill(); g.stroke(); }
+  else if (f.t === "desk") { R(x, y, w, h); g.fill(); g.stroke(); g.strokeRect(x + w / 2 - 6, y + h + 3, 12, 9); }
+  else if (f.t === "tv") { R(x, y, w, h); g.fillStyle = "#111"; g.fill(); g.fillStyle = "#fff"; }
+  else if (f.t === "toilet") { R(x, y, w, h * .35); g.fill(); g.stroke(); g.beginPath(); g.ellipse(x + w / 2, y + h * .68, w * .42, h * .32, 0, 0, 7); g.fill(); g.stroke(); }
+  else if (f.t === "sink") { R(x, y, w, h); g.fill(); g.stroke(); g.beginPath(); g.ellipse(x + w / 2, y + h * .55, w * .3, h * .28, 0, 0, 7); g.stroke(); }
+  else if (f.t === "tub") { R(x, y, w, h); g.fill(); g.stroke(); g.strokeRect(x + 3, y + 3, w - 6, h - 6); g.beginPath(); g.arc(x + w - 9, y + h / 2, 2.5, 0, 7); g.stroke(); }
+  else if (f.t === "plant") { g.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 7); g.fill(); g.stroke(); g.beginPath(); for (let k = 0; k < 5; k++) { const a = k * 1.256; g.moveTo(x + w / 2, y + h / 2); g.lineTo(x + w / 2 + Math.cos(a) * w * .4, y + h / 2 + Math.sin(a) * h * .4); } g.stroke(); }
+  else if (f.t === "lamp") { g.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(x + w / 2, y + h / 2, Math.min(w, h) / 5, 0, 7); g.stroke(); }
+  else if (f.t === "fridge") { R(x, y, w, h); g.fill(); g.stroke(); g.beginPath(); g.moveTo(x, y + h * .35); g.lineTo(x + w, y + h * .35); g.moveTo(x + w * .15, y + h * .1); g.lineTo(x + w * .15, y + h * .28); g.stroke(); }
+  else if (f.t === "washer") { R(x, y, w, h); g.fill(); g.stroke(); g.beginPath(); g.arc(x + w / 2, y + h * .55, w * .3, 0, 7); g.stroke(); }
+  else if (f.t === "night") { R(x, y, w, h); g.fill(); g.stroke(); g.beginPath(); g.arc(x + w / 2, y + h / 2, Math.min(w, h) * .25, 0, 7); g.stroke(); }
+  else if (f.t === "chair") { R(x, y, w, h); g.fill(); g.stroke(); g.beginPath(); g.moveTo(x, y + h * .3); g.lineTo(x + w, y + h * .3); g.stroke(); }
+  else if (f.t === "bookcase") { R(x, y, w, h); g.fill(); g.stroke(); g.beginPath(); const nb = Math.max(3, Math.floor(h / 8)); for (let k = 1; k < nb; k++) { g.moveTo(x, y + k * h / nb); g.lineTo(x + w, y + k * h / nb); } g.stroke(); }
+  else { g.save(); g.setLineDash([5, 4]); g.strokeRect(x, y, w, h); g.restore(); }   /* tapis : pointillés */
+}
+function drawPlan(g, H, T, a, lt, V) {   /* plan : murs noirs épais, sol clair, portes en arc, fenêtres, noms et dimensions des pièces */
+  const hit = (x, y, w, h) => !V || (x < V.x1 && x + w > V.x0 && y < V.y1 && y + h > V.y0);
+  g.save(); g.globalAlpha = a; if (!H.full) { g.beginPath(); g.rect(H.x, H.y, H.w, H.h); g.clip(); }
+  const FL = { Kwizin: "#e9f0f4", "Twalèt": "#e6eef3", "Koridò": "#efefec", Antre: "#efece4", Salon: "#f6f1e6", Chanm: "#f7f3ec" };
+  for (const rm of H.rooms) {
+    if (!hit(rm.x - 8, rm.y - 8, rm.w + 16, rm.h + 16)) continue;
+    g.fillStyle = FL[rm.n] || "#f7f6f1"; g.fillRect(rm.x - 5, rm.y - 5, rm.w + 10, rm.h + 10);
+    if (rm.n === "Kwizin" || rm.n === "Twalèt") { g.strokeStyle = "rgba(0,0,0,.08)"; g.lineWidth = 1; g.beginPath(); const st = 14 * (H.full ? 1.8 : 1); for (let x = rm.x; x < rm.x + rm.w; x += st) { g.moveTo(x, rm.y); g.lineTo(x, rm.y + rm.h); } for (let y = rm.y; y < rm.y + rm.h; y += st) { g.moveTo(rm.x, y); g.lineTo(rm.x + rm.w, y); } g.stroke(); }
+  }
+  g.strokeStyle = "#111"; g.lineWidth = H.full ? 2 : 1.3; g.fillStyle = "#fff";
+  for (const f of H.furn) if (hit(f.x - 10, f.y - 10, f.w + 20, f.h + 20)) { g.fillStyle = "#fff"; drawFurn(g, f); }
+  for (const d of H.doors) {   /* porte : battant ouvert + arc ; passage libre = rien */
+    if (d.open || !hit(d.hx - d.len, d.hy - d.len, d.len * 2, d.len * 2)) continue;
+    g.strokeStyle = "#111"; g.lineWidth = H.full ? 3 : 2; g.beginPath(); g.moveTo(d.hx, d.hy); g.lineTo(d.hx + Math.cos(d.a1) * d.len, d.hy + Math.sin(d.a1) * d.len); g.stroke();
+    g.lineWidth = 1; g.beginPath(); g.arc(d.hx, d.hy, d.len, Math.min(d.a0, d.a1), Math.max(d.a0, d.a1)); g.stroke();
+  }
+  g.fillStyle = "#0a0a0a"; for (const v of H.iw) if (hit(v.x, v.y, v.w, v.h)) g.fillRect(v.x, v.y, v.w, v.h);
+  for (const w of H.win) {   /* fenêtre : trou blanc + 3 traits */
+    if (!hit(w.x, w.y, w.w, w.h)) continue; g.fillStyle = "#fff"; g.fillRect(w.x, w.y, w.w, w.h); g.strokeStyle = "#111"; g.lineWidth = 1; g.beginPath();
+    for (let k = 1; k <= 3; k++) { if (w.hz) { g.moveTo(w.x, w.y + w.h * k / 4); g.lineTo(w.x + w.w, w.y + w.h * k / 4); } else { g.moveTo(w.x + w.w * k / 4, w.y); g.lineTo(w.x + w.w * k / 4, w.y + w.h); } } g.stroke(); g.strokeRect(w.x, w.y, w.w, w.h);
+  }
+  g.textAlign = "center"; g.lineJoin = "round";
+  for (const L of H.loot) if (!lt.includes(L.id) && hit(L.x - 12, L.y - 12, 24, 24)) {
+    const k = 1 + .15 * Math.sin(T * 6), col = L.k === "med" ? "#1fae4b" : L.k === "ammo" ? "#3a86ff" : "#e0a000"; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2.4; g.beginPath(); g.arc(L.x, L.y, 9 * k, 0, 7); g.stroke();
+    if (L.k === "med") { g.fillRect(L.x - 1.5, L.y - 5, 3, 10); g.fillRect(L.x - 5, L.y - 1.5, 10, 3); } else if (L.k === "ammo") { g.fillRect(L.x - 3, L.y - 4, 2.4, 8); g.fillRect(L.x + .6, L.y - 4, 2.4, 8); } else { g.font = "900 12px sans-serif"; g.fillText("$", L.x, L.y + 4); }
+  }
+  g.restore();
+}
 function genWorld(m) {
+  if (m.indoor) return genManor(m);
   const R = rng(m.seed), top = m.edge ? 90 : 20, rw = m.rw || 170, roads = [], ws = [], ix = [], K = WW / WW0, nh = Math.round((m.rh || 3) * K), nv = Math.round((m.rv || 3) * K);
   for (let i = 0; i < nh; i++) { const y = top + (HH - top) * (i + .5) / nh + (R() - .5) * 90; roads.push({ x: 0, y: y - rw / 2, w: WW, h: rw, hz: 1, c: y }); }
   for (let i = 0; i < nv; i++) { const x = WW * (i + .5) / nv + (R() - .5) * 110; roads.push({ x: x - rw / 2, y: top, w: rw, h: HH - top, vt: 1, c: x }); }
@@ -900,7 +1128,22 @@ function genWorld(m) {
     if (ws.some(o => x < o.x + o.w + 24 && x + z[0] > o.x - 24 && y < o.y + o.h + 24 && y + z[1] > o.y - 24)) continue;
     ws.push({ x, y, w: z[0], h: z[1], k, c: m.cols[Math.floor(R() * m.cols.length)] });
   }
-  return { roads, walls: ws, ix, spawn: sp, rw, top, hs, vs };
+  const houses = [];
+  if (m.ent) {   /* quelques maisons au bord des routes : on peut y entrer */
+    const want = Math.max(6, Math.round(2.5 * K)), cand = [];   /* maisons placées exprès devant une route (porte côté route) */
+    for (const rd of roads) if (rd.hz) for (let k = 0; k < 30; k++) { const w = 260 + R() * 80, h = 190 + R() * 60; cand.push({ x: 80 + R() * (WW - 160 - w), y: rd.y - 44 - h, w, h }); }
+    for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+    for (const z of cand) {
+      if (houses.length >= want) break;
+      if (z.y < top + 10 || onRoad(z.x, z.y, z.w, z.h, 26) || Math.hypot(z.x + z.w / 2 - sp.x, z.y + z.h / 2 - sp.y) < 300) continue;
+      if (houses.some(H => z.x < H.x + H.w + 40 && z.x + z.w > H.x - 40 && z.y < H.y + H.h + 40 && z.y + z.h > H.y - 40)) continue;
+      for (let i = ws.length - 1; i >= 0; i--) { const o = ws[i]; if (z.x < o.x + o.w + 24 && z.x + z.w > o.x - 24 && z.y < o.y + o.h + 24 && z.y + z.h > o.y - 24) ws.splice(i, 1); }
+      const r = { x: z.x, y: z.y, w: z.w, h: z.h, k: "b", c: m.cols[Math.floor(R() * m.cols.length)] }; ws.push(r);
+      houses.push(mkHouse(r, houses.length, R, Math.abs((r.x * 7 + r.y) | 0) % 6));
+    }
+    for (const H of houses) { H.r.ns = 1; H.r.H = H; for (const v of H.iw) ws.push(v); }
+  }
+  return { roads, walls: ws, ix, spawn: sp, rw, top, hs, vs, houses };
 }
 let SPN = 0;
 function wallSprite(r) {   /* bâtiments, caisses, rochers : dessinés une seule fois */
@@ -1003,13 +1246,63 @@ function toggleFs() {
     document.documentElement.requestFullscreen().then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); }).catch(() => toast(t("fsNo")));
   } catch (e) { toast(t("fsNo")); }
 }
+function ctlMetrics(w, h) {   /* tailles et positions des commandes (partagé par le jeu et l’écran de personnalisation) */
+  const st = Store.data.settings, R = 54 * st.stick * clamp(Math.min(w, h) / 380, .85, 1.3), bx = Math.max(R * 1.45, w * .09), by = h - Math.max(R * 1.4, h * .2);
+  const S = Math.round(R * (st.btn || 1)), D = R * 2.05, cx = w - bx, arc = a => [cx + Math.cos(a) * D, by + Math.sin(a) * D];
+  const def = { ls: [bx, by], rs: [cx, by], use: arc(Math.PI * 1.1), rl: arc(Math.PI * 1.36), sw: arc(Math.PI * 1.62) }, pos = {};
+  for (const k in def) { const c = st.ctl && st.ctl[k]; pos[k] = c ? [clamp(c[0], .04, .96) * w, clamp(c[1], .06, .96) * h] : def[k]; }
+  return { R, S, bx, by, pos };
+}
+const Ctl = {
+  K: ["ls", "rs", "use", "rl", "sw"], el: {}, drag: null, from: "settings",
+  leave() { Sfx.back(); UI.show(this.from); if (this.from === "game") { Game.resize(); Game.layout(); } },
+  init() {
+    this.st = $("#ctlStage"); const ids = { ls: "#cwLs", rs: "#cwRs", use: "#cwUse", rl: "#cwRl", sw: "#cwSw" };
+    for (const k of this.K) { const el = $(ids[k]); this.el[k] = el; el.addEventListener("pointerdown", e => { e.preventDefault(); this.drag = k; try { el.setPointerCapture(e.pointerId); } catch (x) {} el.classList.add("on"); }); }
+    this.st.addEventListener("pointermove", e => {
+      if (!this.drag) return; const st = Store.data.settings; st.ctl = st.ctl || {};
+      st.ctl[this.drag] = [clamp(e.clientX / window.innerWidth, .04, .96), clamp(e.clientY / window.innerHeight, .06, .96)]; this.place();
+    });
+    const end = () => { if (this.drag) { this.el[this.drag].classList.remove("on"); this.drag = null; Store.save(); } };
+    this.st.addEventListener("pointerup", end); this.st.addEventListener("pointercancel", end);
+    $("#rgStick").addEventListener("input", e => { Store.data.settings.stick = +e.target.value; Store.save(); this.place(); });
+    $("#rgBtn").addEventListener("input", e => { Store.data.settings.btn = +e.target.value; Store.save(); this.place(); });
+    $("#rgOp").addEventListener("input", e => { Store.data.settings.op = +e.target.value; Store.save(); this.place(); });
+    $("#btnCtlReset").addEventListener("click", () => { const s = Store.data.settings; s.ctl = null; s.stick = 1; s.btn = 1; s.op = .85; Store.save(); this.sync(); this.place(); Sfx.click(); });
+    $("#btnCtlBack").addEventListener("click", () => this.leave()); $("#btnCtlDone").addEventListener("click", () => this.leave());
+    window.addEventListener("resize", () => { if (UI.cur === "ctl") { this.scene(); this.place(); } });
+  },
+  open() { this.sync(); this.scene(); this.place(); },
+  sync() { const s = Store.data.settings; $("#rgStick").value = s.stick; $("#rgBtn").value = s.btn || 1; $("#rgOp").value = s.op == null ? .85 : s.op; },
+  place() {
+    const M = ctlMetrics(window.innerWidth, window.innerHeight), op = Store.data.settings.op == null ? .85 : Store.data.settings.op;
+    for (const k of this.K) { const el = this.el[k], c = M.pos[k], d = (k === "ls" || k === "rs") ? M.R * 2 : M.S, st = el.style; st.width = st.height = d + "px"; st.left = (c[0] - d / 2) + "px"; st.top = (c[1] - d / 2) + "px"; st.opacity = op; st.fontSize = Math.round(d * .34) + "px"; }
+  },
+  scene() {   /* aperçu : une vraie scène de la carte choisie, avec les éléments du HUD */
+    const cv = $("#ctlCv"), w = cv.width = window.innerWidth, h = cv.height = window.innerHeight, g = cv.getContext("2d"), P = Store.data.profile, sc = Math.min(w / 960, h / 540);
+    g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.save(); g.translate((w - 960 * sc) / 2, (h - 540 * sc) / 2); g.scale(sc, sc); g.beginPath(); g.rect(0, 0, 960, 540); g.clip();
+    try {
+      g.fillStyle = g.createPattern(floorTile(P.map || 0), "repeat"); g.save(); g.scale(.5, .5); g.fillRect(0, 0, 1920, 1080); g.restore();
+      g.fillStyle = "#2a2d33"; g.fillRect(0, 235, 960, 150); g.fillStyle = "rgba(246,184,0,.6)"; for (let x = 10; x < 960; x += 70) g.fillRect(x, 307, 36, 4);
+      for (const [x, y, ww, hh, c] of [[40, 50, 190, 135, "#d21034"], [300, 40, 220, 150, "#3b5bdb"], [620, 60, 200, 125, "#12a39a"], [90, 410, 240, 110, "#f6b800"], [560, 415, 260, 105, "#ff7a2f"]]) drawBuilding(g, { x, y, w: ww, h: hh, c, k: "b" });
+      drawVeh(g, { x: 250, y: 330, a: .12, k: "car", col: "#d21034", id: 3, hp: 560, mx: 560, v: 0, wreck: 0, drv: 0, pol: 0 }, 0, false);
+      drawPerson(g, { x: 560, y: 300, a: Math.PI, ph: 1, look: botLook(0, 0) }, botLook(0, 0), WEAPONS[3], 1.3);
+      drawPerson(g, { x: 700, y: 330, a: Math.PI, ph: 2 }, botLook(1, 0), WEAPONS[1], 1.3);
+      drawPerson(g, { x: 440, y: 305, a: 0, ph: 0 }, lookOf({ ci: P.char || 0, lk: P.look }), WEAPONS[P.weapon || 0], 1.5);
+    } catch (e) {}
+    g.fillStyle = "rgba(10,6,20,.78)"; g.fillRect(64, 12, 178, 24); g.fillStyle = "#12a39a"; g.fillRect(70, 17, 150, 14);
+    g.fillRect(418, 8, 124, 76); g.fillStyle = "rgba(10,6,20,.78)"; g.fillRect(418, 8, 124, 76); g.fillStyle = "#ff3b3b"; g.fillRect(470, 40, 3, 3); g.fillRect(500, 55, 3, 3); g.fillStyle = "#ffd166"; g.fillRect(459, 44, 4, 4);
+    g.fillStyle = "rgba(10,6,20,.78)"; g.fillRect(620, 12, 190, 24); g.beginPath(); g.arc(30, 30, 20, 0, 7); g.fill();
+    g.restore();
+  }
+};
 const Game = {
   corp: [], shake: 0, dmgF: 0, lr: 0, atkT: 0, dmgDir: [], pop: [], sb: { R: 52, bx: 100, by: 300 }, cam: { x: 0, y: 0, a: 0, hv: 400, z: 1 }, veh: [], vid: 0, vt: 20, world: null, pat: null, bnd: null, hs: 1,
   W: WW, H: HH, cv: null, g: null, w: 0, h: 0, dpr: 1,
   running: false, paused: false, over: false, last: 0, acc: 0, fpsT: 0, fpsN: 0,
   keys: {}, mouse: { sx: 0, sy: 0, down: false, on: false }, useQ: false, rlQ: false,
   mv: { id: null, ox: 0, oy: 0, x: 0, y: 0 }, ai: { id: null, ox: 0, oy: 0, x: 0, y: 0 },
-  pl: [], p: null, me: "h", mp: null, myWi: 0, res: null, mapi: 0, mode: 0, walls: [], top: 20,
+  pl: [], p: null, me: "h", mp: null, myWi: 0, res: null, mapi: 0, mode: 0, walls: [], houses: [], lt: [], top: 20,
   bots: [], bul: [], fx: [], wave: 0, score: 0, time: 90, kills: [0, 0], uid: 0, snd: 0, gap: 1.5, banner: 0, btxt: "", age: 0, snapT: 0, sendT: 0,
 
   init() {
@@ -1046,6 +1339,7 @@ const Game = {
     $("#btnRl").addEventListener("click", () => { this.rlQ = true; });
     $("#btnSw").addEventListener("click", () => this.cycle(1));
     $("#btnResume").addEventListener("click", () => { Sfx.click(); this.setPause(false); });
+    $("#btnPauseCtl").addEventListener("click", () => { Sfx.click(); UI.show("ctl"); });
     $("#btnQuit").addEventListener("click", () => this.quit());
     $("#btnQuit2").addEventListener("click", () => this.quit());
     $("#btnAgain").addEventListener("click", () => { Sfx.ok(); this.mp === "host" ? Room.start() : this.start(); });
@@ -1061,13 +1355,14 @@ const Game = {
     this.cv.width = this.w * this.dpr; this.cv.height = this.h * this.dpr;
     this.hs = Math.min(this.w / VW, this.h / VH); this.layout();
   },
-  layout() {   /* manettes fixes en bas + boutons d’action près du pouce droit */
-    const R = 54 * Store.data.settings.stick * clamp(Math.min(this.w, this.h) / 380, .85, 1.3), bx = Math.max(R * 1.45, this.w * .09), by = this.h - Math.max(R * 1.4, this.h * .2);
-    this.sb = { R, bx, by };
-    for (const [q, x] of [[this.mv, bx], [this.ai, this.w - bx]]) { q.ox = x; q.oy = by; if (q.id === null) { q.x = x; q.y = by; } }
-    const S = Math.round(R), cx = this.w - bx, D = R * 2.05;   /* boutons en arc autour de la manette droite (style FIFA) */
-    const put = (el, ang) => { if (!el) return; const st = el.style; st.width = st.height = S + "px"; st.left = Math.round(cx + Math.cos(ang) * D - S / 2) + "px"; st.top = Math.round(by + Math.sin(ang) * D - S / 2) + "px"; st.right = "auto"; st.bottom = "auto"; st.fontSize = Math.round(S * .42) + "px"; };
-    put($("#btnUse"), Math.PI * 1.1); put($("#btnRl"), Math.PI * 1.36); put($("#btnSw"), Math.PI * 1.62);
+  layout() {   /* manettes + boutons : positions par défaut (style FIFA) ou choisies par le joueur */
+    const M = ctlMetrics(this.w, this.h), op = Store.data.settings.op == null ? .85 : Store.data.settings.op;
+    this.sb = { R: M.R, bx: M.bx, by: M.by };
+    for (const [q, k] of [[this.mv, "ls"], [this.ai, "rs"]]) { q.ox = M.pos[k][0]; q.oy = M.pos[k][1]; if (q.id === null) { q.x = q.ox; q.y = q.oy; } }
+    for (const [id, k] of [["#btnUse", "use"], ["#btnRl", "rl"], ["#btnSw", "sw"]]) {
+      const el = $(id); if (!el) continue; const st = el.style, c = M.pos[k];
+      st.width = st.height = M.S + "px"; st.left = Math.round(c[0] - M.S / 2) + "px"; st.top = Math.round(c[1] - M.S / 2) + "px"; st.right = "auto"; st.bottom = "auto"; st.opacity = op; st.fontSize = Math.round(M.S * .4) + "px";
+    }
   },
   cycle(d) { this.myWi = (this.myWi + WEAPONS.length + d) % WEAPONS.length; $("#btnWp").textContent = WEAPONS[this.myWi].n; Sfx.click(); },
 
@@ -1079,8 +1374,8 @@ const Game = {
   begin(cfg) {
     UI.show("game"); lockLandscape(); this.resize();
     this.me = cfg.me; this.mp = cfg.role || null; this.mapi = cfg.map | 0; this.mode = cfg.mode | 0;
-    const m = MAPS[this.mapi] || MAPS[0]; setWorld(this.mapi); this.W = WW; this.H = HH; this.world = genWorld(m); this.walls = this.world.walls; this.top = this.world.top;
-    this.bnd = this.mode === 4 ? { x0: WW / 2 - 500, y0: HH / 2 - 330, x1: WW / 2 + 500, y1: HH / 2 + 330 } : { x0: 0, y0: this.top, x1: WW, y1: HH };
+    const m = MAPS[this.mapi] || MAPS[0]; setWorld(this.mapi); this.W = WW; this.H = HH; this.world = genWorld(m); this.walls = this.world.walls; this.houses = this.world.houses || []; this.lt = []; this.top = this.world.top;
+    this.bnd = this.mode === 4 && !this.world.indoor ? { x0: WW / 2 - 500, y0: HH / 2 - 330, x1: WW / 2 + 500, y1: HH / 2 + 330 } : { x0: 0, y0: this.top, x1: WW, y1: HH };
     this.pat = this.g.createPattern(floorTile(this.mapi), "repeat");
     this.pl = cfg.players.map((q, i) => this.mkPlayer(q, i, cfg.players.length)); this.lkMap = {}; this.pl.forEach(q => { this.lkMap[q.id] = q.lk; });
     this.p = this.pl.find(q => q.id === this.me) || this.pl[0];
@@ -1089,7 +1384,7 @@ const Game = {
     this.time = this.mode === 4 ? 120 : 90; this.kills = [0, 0]; this.over = false; this.paused = false; this.useQ = this.rlQ = false;
     this.cam = { x: this.p.x, y: this.p.y, a: 0, hv: 400, z: this.h / 400 };
     $("#pause").classList.remove("on"); $("#over").classList.remove("on"); $("#btnWp").textContent = WEAPONS[this.myWi].n;
-    if (this.mp !== "guest") { this.spawnVeh(m); this.spawn(); }
+    if (this.mp !== "guest") { if (!this.world.indoor) this.spawnVeh(m); this.spawn(); }
     if (!this.running) { this.running = true; this.last = performance.now(); this.acc = 0; requestAnimationFrame(n => this.loop(n)); }
   },
   mkPlayer(q, i, n) {
@@ -1145,12 +1440,12 @@ const Game = {
       b: this.bots.map(e => [e.uid, R(e.x), R(e.y), +e.a.toFixed(2), R(e.hp), e.mx, e.lk, e.boss ? 1 : 0]),
       u: this.bul.map(b => [R(b.x), R(b.y), b.sz, b.c || "", b.own === "p" ? 1 : 0]),
       v: this.veh.map(V => [V.id, R(V.x), R(V.y), +V.a.toFixed(2), R(V.hp), V.mx, V.k === "bike" ? 1 : 0, V.col, V.drv ? 1 : 0, V.wreck ? 1 : 0, R(V.v), V.pol ? 1 : 0]),
-      ag: +this.age.toFixed(1), wv: this.wave, sc: this.score, tm: R(this.time), bn: this.banner > 0 ? this.btxt : "", k: this.kills, o: this.over ? this.res : 0 };
+      lt: this.lt, ag: +this.age.toFixed(1), wv: this.wave, sc: this.score, tm: R(this.time), bn: this.banner > 0 ? this.btxt : "", k: this.kills, o: this.over ? this.res : 0 };
   },
   applySnap(s) {
     const op = this.pl, ob = this.bots, ov = this.veh;
     this.pl = s.pl.map(a => { const o = op.find(q => q.id === a[0]); return { id: a[0], lk: (this.lkMap || {})[a[0]], x: o ? o.x : a[1], y: o ? o.y : a[2], tx: a[1], ty: a[2], a: a[3], hp: a[4], mx: a[5], ci: a[6], wi: a[7], dead: a[8], team: a[9], name: a[10], sc: a[11], veh: a[12] || 0, am: [], amc: a[13], rlp: a[14] || 0, ph: o ? o.ph : 0, r: 12, rc: o ? o.rc : 0, fl: o ? o.fl : 0, hf: o ? o.hf : 0, vx: 0, vy: 0 }; });
-    this.p = this.pl.find(q => q.id === this.me) || this.p;
+    this.p = this.pl.find(q => q.id === this.me) || this.p; if (s.lt) this.lt = s.lt;
     this.bots = s.b.map(a => {
       const o = ob.find(q => q.uid === a[0]), lk = a[6], boss = a[7];
       return { uid: a[0], x: o ? o.x : a[1], y: o ? o.y : a[2], tx: a[1], ty: a[2], a: a[3], hp: a[4], mx: a[5], lk, boss, r: boss ? 20 : 12, s: boss ? 1.7 : 1, ph: o ? o.ph : 0, look: boss ? BOSSLOOK : botLook(lk) };
@@ -1208,7 +1503,7 @@ const Game = {
   solid(e) {
     const er = e.r;
     for (const r of this.walls) {
-      if (e.x < r.x - er || e.x > r.x + r.w + er || e.y < r.y - er || e.y > r.y + r.h + er) continue;   /* rejet rapide : mur trop loin */
+      if (r.ns || e.x < r.x - er || e.x > r.x + r.w + er || e.y < r.y - er || e.y > r.y + r.h + er) continue;   /* maison à intérieur : seuls les murs fins (iw) sont solides ; rejet rapide des murs lointains */
       const cx = clamp(e.x, r.x, r.x + r.w), cy = clamp(e.y, r.y, r.y + r.h), ox = e.x - cx, oy = e.y - cy, d = Math.hypot(ox, oy);
       if (d < er && d > 0) { e.x = cx + ox / d * er; e.y = cy + oy / d * er; }
     }
@@ -1291,7 +1586,40 @@ const Game = {
     for (const q of this.pl) if (!q.dead) { const d = Math.hypot(q.x - b.x, q.y - b.y); if (d < bd) { bd = d; r = q; } }
     return r;
   },
-  inWall(x, y, m) { return this.walls.some(r => x > r.x - m && x < r.x + r.w + m && y > r.y - m && y < r.y + r.h + m); },
+  roomIx(x, y) { const H = this.houses[0]; if (!H) return -1; for (let i = 0; i < H.rooms.length; i++) { const l = H.rooms[i]; if (x >= l.x && x <= l.x + l.w && y >= l.y && y <= l.y + l.h) return i; } return -1; },
+  sameRoom(a, b) { const ra = this.roomIx(a.x, a.y); return ra >= 0 && ra === this.roomIx(b.x, b.y); },
+  navTo(b, t) {   /* itinéraire de porte en porte vers le joueur */
+    const H = this.houses[0]; if (!H || !H.nav) return null; const ra = this.roomIx(b.x, b.y), rb = this.roomIx(t.x, t.y);
+    if (ra < 0) { if (b.nv && b.nvT > 0) { b.nvT--; return b.nv; } return null; }
+    if (rb < 0 || ra === rb) return null;
+    const d = H.doors[H.nav[ra][rb]]; if (!d) return null; const sd = ra === d.ra ? 1 : -1;
+    const near = { x: d.cx - d.nx * sd * 34, y: d.cy - d.ny * sd * 34 }, far = { x: d.cx + d.nx * sd * 44, y: d.cy + d.ny * sd * 44 };
+    if (Math.hypot(b.x - near.x, b.y - near.y) > 30 && Math.hypot(b.x - d.cx, b.y - d.cy) > 44) return near;
+    b.nv = far; b.nvT = 45; return far;
+  },
+  houseAt(x, y) { for (const H of this.houses) if (x > H.x + 6 && x < H.x + H.w - 6 && y > H.y + 6 && y < H.y + H.h - 6) return H; return null; },
+  lootStep() {
+    for (const q of this.pl) if (q.hin) for (const L of q.hin.loot) {
+      if (this.lt.includes(L.id) || Math.hypot(q.x - L.x, q.y - L.y) > 22) continue;
+      this.lt.push(L.id);
+      if (L.k === "med") { q.hp = Math.min(q.mx, q.hp + 45); this.pop.push({ x: L.x, y: L.y - 10, t: 1.4, txt: "+45 HP", c: "#7CFC8A" }); }
+      else if (L.k === "ammo") { q.am = WEAPONS.map(w => w.mag); this.pop.push({ x: L.x, y: L.y - 10, t: 1.4, txt: tr("Minisyon") + " ✓", c: "#7fb2ff" }); }
+      else { this.score += 250; q.sc = (q.sc || 0) + 250; this.pop.push({ x: L.x, y: L.y - 10, t: 1.4, txt: "+$250", c: "#ffb703" }); }
+      Sfx.ok();
+    }
+  },
+  drawHouse(g, r, T) {
+    const H = r.H, p = this.p, now = performance.now(), dt = Math.min(.1, (now - (H.t0 || now)) / 1000); H.t0 = now;
+    const ins = !!p && !p.dead && !p.veh && p.x > H.x + 4 && p.x < H.x + H.w - 4 && p.y > H.y + 4 && p.y < H.y + H.h - 4;
+    H.rv += ((ins ? 1 : 0) - H.rv) * Math.min(1, dt * 9);
+    if (H.rv > .02) drawPlan(g, H, T, H.rv, this.lt, null);
+    if (H.rv < .98) { g.globalAlpha = 1 - H.rv; g.drawImage(wallSprite(r), r.x - 14, r.y - 14, r.w + 28, r.h + 28); g.globalAlpha = 1; }
+    if (!ins && p && Math.hypot(p.x - H.dx, p.y - (H.y + H.h)) < 320) {   /* flèches d’entrée */
+      g.fillStyle = "rgba(79,195,247," + (.5 + .4 * Math.sin(T * 5)) + ")";
+      for (let i = 0; i < 2; i++) { const yy = H.y + H.h + 24 - i * 11 - ((T * 14) % 11); g.beginPath(); g.moveTo(H.dx - 9, yy + 6); g.lineTo(H.dx, yy - 4); g.lineTo(H.dx + 9, yy + 6); g.lineTo(H.dx + 9, yy + 9); g.lineTo(H.dx, yy - 1); g.lineTo(H.dx - 9, yy + 9); g.fill(); }
+    }
+  },
+  inWall(x, y, m) { return this.walls.some(r => !(m === 0 && r.ns) && x > r.x - m && x < r.x + r.w + m && y > r.y - m && y < r.y + r.h + m); },
   mk(i) {
     const P = this.pl.filter(q => !q.dead), c = P.length ? P[Math.floor(Math.random() * P.length)] : this.world.spawn; let x, y, n = 0;
     do { const a = Math.random() * 6.283, d = 380 + Math.random() * 320; x = c.x + Math.cos(a) * d; y = c.y + Math.sin(a) * d; n++; }
@@ -1403,6 +1731,7 @@ const Game = {
       let hit = 0;
       for (const off of [-.25, .25]) {   /* deux cercles de collision (avant / arrière) */
         const e = { x: V.x + Math.cos(V.a) * S.L * off, y: V.y + Math.sin(V.a) * S.L * off, r: S.Wd * .62 }, x0 = e.x, y0 = e.y; this.solid(e);
+        if (this.houseAt(e.x, e.y)) { const sg = V.v < 0 ? -1 : 1; e.x -= Math.cos(V.a) * 9 * sg; e.y -= Math.sin(V.a) * 9 * sg; }   /* les véhicules ne rentrent pas dans les maisons */
         if (e.x !== x0 || e.y !== y0) { V.x += e.x - x0; V.y += e.y - y0; hit = 1; }
       }
       if (hit && Math.abs(pv) > 60) {
@@ -1431,7 +1760,7 @@ const Game = {
     }
     this.veh = this.veh.filter(V => !(V.wreck && V.wt > 25));
     this.vt -= dt;
-    if (this.vt <= 0) {   /* remplace les véhicules détruits */
+    if (this.vt <= 0 && !this.world.indoor) {   /* remplace les véhicules détruits */
       this.vt = 20;
       if (this.veh.filter(V => !V.wreck).length < 6 && this.mode !== 4) {
         const r = this.world.roads[Math.floor(Math.random() * this.world.roads.length)], sd = Math.random() < .5 ? 1 : -1, off = sd * (this.world.rw / 2 - 20);
@@ -1487,11 +1816,19 @@ const Game = {
     this.age += dt; this.snd -= dt;
     this.p.in = this.localIn();
     for (const q of this.pl) this.step(q, dt);
+    for (const q of this.pl) q.hin = q.dead || q.veh ? null : this.houseAt(q.x, q.y);
+    this.lootStep();
     this.updVeh(dt);
     for (const b of this.bots) {
       const t0 = this.near(b); if (!t0) continue;
-      const vx = t0.x - b.x, vy = t0.y - b.y, d = Math.hypot(vx, vy) || 1, go = d > (b.boss ? 230 : 180) ? 1 : 0;
-      b.a = Math.atan2(vy, vx); b.vx = vx / d * b.sp * go; b.vy = vy / d * b.sp * go;
+      const vx = t0.x - b.x, vy = t0.y - b.y, d = Math.hypot(vx, vy) || 1, Hh = t0.hin;
+      let wx = vx, wy = vy, via = 0;
+      if (Hh && !(b.x > Hh.x && b.x < Hh.x + Hh.w && b.y > Hh.y && b.y < Hh.y + Hh.h)) {   /* le joueur est dans une maison : passer par la porte */
+        const ty = Math.hypot(b.x - Hh.dx, b.y - (Hh.y + Hh.h + 26)) > 36 ? Hh.y + Hh.h + 26 : Hh.y + Hh.h - 50; wx = Hh.dx - b.x; wy = ty - b.y; via = 1;
+      }
+      if (this.world.indoor && !via) { const nv = this.navTo(b, t0); if (nv) { wx = nv.x - b.x; wy = nv.y - b.y; via = 1; } }
+      const wd = Math.hypot(wx, wy) || 1, go = via || d > (b.boss ? 230 : 180) ? 1 : 0;
+      b.a = Math.atan2(vy, vx); b.vx = wx / wd * b.sp * go; b.vy = wy / wd * b.sp * go;
       b.sk = (b.sk || 0) - dt; b.ck = (b.ck || 0) - dt;
       if (b.ck <= 0) { b.ck = .5; if (go && Math.hypot(b.x - (b.lx || 0), b.y - (b.ly || 0)) < 8 && d > 200) { b.sk = 1; b.sd = (Math.random() < .5 ? 1 : -1) * 1.2; } b.lx = b.x; b.ly = b.y; }
       if (b.sk > 0) { const c = Math.cos(b.sd), s = Math.sin(b.sd), ux = b.vx * c - b.vy * s, uy = b.vx * s + b.vy * c; b.vx = ux; b.vy = uy; }
@@ -1501,7 +1838,7 @@ const Game = {
       }
       b.x += b.vx * dt; b.y += b.vy * dt; b.ph += Math.hypot(b.vx, b.vy) * dt * .08; this.solid(b);
       b.t -= dt;
-      if (b.t <= 0 && d < 460) {
+      if (b.t <= 0 && d < 460 && (!this.world.indoor || this.sameRoom(b, t0))) {
         if (b.boss) { for (let i = -2; i <= 2; i++) this.shoot(b, b.a + i * .18, 320, 10); b.t = 1.4; }
         else { this.shoot(b, b.a + (Math.random() - .5) * .4, 300, 8); b.t = 1.2 + Math.random() * 1.3; }
         Sfx.tone(240, .04, "square", .015);
@@ -1617,7 +1954,7 @@ const Game = {
     const cam = this.cam;
     for (const q of this.pop) { const y = -(1 - Math.min(1, q.t)) * 30; g.save(); g.translate(q.x, q.y); g.rotate(-cam.a); g.globalAlpha = Math.min(1, q.t * 2); g.font = "900 italic 15px Impact,'Arial Black',sans-serif"; g.textAlign = "center"; g.lineWidth = 3; g.lineJoin = "round"; g.strokeStyle = "#1a0b2e"; g.strokeText(q.txt, 0, y); g.fillStyle = q.c; g.fillText(q.txt, 0, y); g.restore(); }
     g.globalAlpha = 1;
-    if (Store.data.settings.quality === "low") return;
+    if (Store.data.settings.quality === "low" || this.world.indoor) return;
     const c = cam, R = this.vr, night = !!m.night, a = m.amb, W = this.world; let nb = 0;
     for (const r of this.walls) {
       if (r.k !== "b" || !this.rectVis(r)) continue; const i = (r.x * 7 + r.y) | 0; nb++;
@@ -1720,9 +2057,12 @@ const Game = {
     g.setTransform(d, 0, 0, d, 0, 0); g.translate(this.w / 2 + sx, this.h / 2 + sy); g.rotate(c.a); g.scale(c.z, c.z); g.translate(-c.x, -c.y);
     const R = this.vr, xa = Math.max(0, c.x - R), xb = Math.min(WW, c.x + R), ya = Math.max(0, c.y - R), yb = Math.min(HH, c.y + R);
     g.fillStyle = "#05060c"; g.fillRect(c.x - R, c.y - R, 2 * R, 2 * R);
-    if (xb > xa && yb > ya) { g.save(); g.scale(.5, .5); g.fillStyle = this.pat; g.fillRect(xa * 2, ya * 2, (xb - xa) * 2, (yb - ya) * 2); g.restore(); }
-    this.ambFloor(g, m, T);
-    this.drawRoads(g, m, T);
+    if (this.world.indoor) drawPlan(g, this.houses[0], T, 1, this.lt, { x0: c.x - R, y0: c.y - R, x1: c.x + R, y1: c.y + R });
+    else {
+      if (xb > xa && yb > ya) { g.save(); g.scale(.5, .5); g.fillStyle = this.pat; g.fillRect(xa * 2, ya * 2, (xb - xa) * 2, (yb - ya) * 2); g.restore(); }
+      this.ambFloor(g, m, T);
+      this.drawRoads(g, m, T);
+    }
     this.fxLayer(g, true);
     for (const cp of this.corp) {
       if (!this.vis(cp.x, cp.y, 40)) continue;
@@ -1732,8 +2072,8 @@ const Game = {
     }
     g.globalAlpha = 1;
     for (const r of this.walls) {   /* bâtiments, caisses, rochers, arbres */
-      if (!this.rectVis(r)) continue;
-      if (r.k === "t") drawTree(g, r, T); else g.drawImage(wallSprite(r), r.x - 14, r.y - 14, r.w + 28, r.h + 28);
+      if (r.k === "iw" || !this.rectVis(r)) continue;
+      if (r.k === "t") drawTree(g, r, T); else if (r.H) this.drawHouse(g, r, T); else g.drawImage(wallSprite(r), r.x - 14, r.y - 14, r.w + 28, r.h + 28);
       if (m.night && r.k === "b" && Store.data.settings.quality !== "low") { const cx = r.x + r.w / 2, cy = r.y + r.h / 2, fl = Math.sin(T * 9 + r.x) > .85 ? .35 : 1; g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(cx, cy, 5, cx, cy, 130); gr.addColorStop(0, r.c + "55"); gr.addColorStop(1, r.c + "00"); g.globalAlpha = fl; g.fillStyle = gr; g.fillRect(cx - 130, cy - 130, 260, 260); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
     }
     const night = !!m.night;
@@ -1806,13 +2146,13 @@ const Game = {
     const tx = (s, x, y, sz, col, al) => { g.font = "900 italic " + sz + "px Impact,'Arial Black',sans-serif"; g.textAlign = al || "left"; g.lineJoin = "round"; g.lineWidth = 4; g.strokeStyle = "#1a0b2e"; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); };
     const para = (x, y, w, h, k) => { g.beginPath(); g.moveTo(x + k, y); g.lineTo(x + w + k, y); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); };
     const ratio = clamp(p.hp / p.mx, 0, 1), w = WEAPONS[p.wi], am = p.am && p.am.length ? p.am[p.wi] : p.amc;
-    g.fillStyle = "rgba(10,6,20,.8)"; para(64, 12, 178, 24, 8); g.fill(); g.strokeStyle = "#ff3d7f"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "rgba(10,6,20,.8)"; para(64, 12, 178, 24, 8); g.fill(); g.strokeStyle = "#ffc21a"; g.lineWidth = 2; g.stroke();
     g.fillStyle = "hsl(" + Math.round(ratio * 115) + ",85%,48%)"; para(70, 17, 160 * ratio, 14, 6); g.fill();
     g.strokeStyle = "rgba(0,0,0,.5)"; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < 4; i++) { g.moveTo(70 + 40 * i + 3, 17); g.lineTo(70 + 40 * i, 31); } g.stroke();
     g.font = "900 italic 12px sans-serif"; g.textAlign = "left"; g.fillStyle = "#fff"; g.fillText("HP " + Math.max(0, Math.round(p.hp)), 76, 28);
     const lab = M === 4 ? this.kills[0] + " - " + this.kills[1] + "  ⏱" + Math.max(0, Math.ceil(this.time)) : M === 2 ? "⏱ " + Math.max(0, Math.ceil(this.time)) + "s" : M === 3 ? MODES[3].n : t("wave") + " " + this.wave + (M === 0 ? "/5" : "");
     tx(lab, 70, 58, 17, "#ffb703");
-    g.fillStyle = "rgba(10,6,20,.8)"; para(VW - 360, 12, 210, 34, 8); g.fill(); g.strokeStyle = "#ff3d7f"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "rgba(10,6,20,.8)"; para(VW - 360, 12, 210, 34, 8); g.fill(); g.strokeStyle = "#ffc21a"; g.lineWidth = 2; g.stroke();
     g.save(); g.translate(VW - 350, 29); g.scale(.62, .62); drawGun(g, w.k, now / 1000); g.restore();
     g.font = "900 italic 13px Impact,'Arial Black',sans-serif"; g.textAlign = "left"; g.fillStyle = "#fff"; g.fillText(w.n.toUpperCase(), VW - 308, 27);
     if (p.rlp > 0) { g.fillStyle = "rgba(255,255,255,.2)"; g.fillRect(VW - 308, 33, 120, 6); g.fillStyle = "#ffb703"; g.fillRect(VW - 308, 33, 120 * p.rlp, 6); g.font = "900 italic 11px sans-serif"; g.fillStyle = "#ffb703"; g.fillText(t("reloadT"), VW - 306, 44); }
@@ -1823,17 +2163,17 @@ const Game = {
     g.save(); g.beginPath(); g.rect(mx0, my0, RW, RH); g.clip();
     g.translate(mx0 + RW / 2, my0 + RH / 2); g.rotate(this.cam.a); g.scale(RS, RS); g.translate(-p.x, -p.y);
     g.fillStyle = "#4a4f5e"; for (const r of this.world.roads) if (Math.abs(r.x + r.w / 2 - p.x) < r.w / 2 + 800 && Math.abs(r.y + r.h / 2 - p.y) < r.h / 2 + 800) g.fillRect(r.x, r.y, r.w, r.h);
-    g.fillStyle = "#7d8296"; for (const r of this.walls) if (r.k === "b" && Math.abs(r.x - p.x) < 900 && Math.abs(r.y - p.y) < 900) g.fillRect(r.x, r.y, r.w, r.h);
+    g.fillStyle = "#7d8296"; for (const r of this.walls) if ((r.k === "b" || (this.world.indoor && r.k === "iw")) && Math.abs(r.x - p.x) < 900 && Math.abs(r.y - p.y) < 900) g.fillRect(r.x, r.y, r.w, r.h);
     const dot = (x, y, c, z) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, z / RS, 0, 7); g.fill(); };
     for (const V of this.veh) if (!V.wreck) dot(V.x, V.y, "#ffd166", 2);
     for (const e of this.bots) dot(e.x, e.y, "#ff3b3b", 2);
     for (const q of this.pl) if (!q.dead) dot(q.x, q.y, q === p ? "#ffffff" : "#4fc3f7", q === p ? 3 : 2.5);
     for (const e of this.bots) if (e.al > 0) { g.strokeStyle = "rgba(255,70,70," + e.al / 1.5 + ")"; g.lineWidth = 1.5 / RS; g.beginPath(); g.arc(e.x, e.y, (3 + (1.5 - e.al) * 7) / RS, 0, 7); g.stroke(); }
-    g.restore(); g.strokeStyle = "#ff3d7f"; g.lineWidth = 2; g.strokeRect(mx0, my0, RW, RH);
+    g.restore(); g.strokeStyle = "#ffc21a"; g.lineWidth = 2; g.strokeRect(mx0, my0, RW, RH);
     if (this.atkT > 0) { g.globalAlpha = Math.min(1, this.atkT * 2) * (.65 + .35 * Math.sin(now / 90)); tx(t("atk"), VW / 2, RH + 30, 17, "#ff5a5a", "center"); g.globalAlpha = 1; }
     for (const q of this.dmgDir) { const an = q.a + this.cam.a; g.strokeStyle = "rgba(255,40,40," + Math.min(1, q.t) * .85 + ")"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.arc(VW / 2, VH / 2, 150, an - .28, an + .28); g.stroke(); }
     if (cv) {   /* tableau de bord */
-      g.fillStyle = "rgba(10,6,20,.8)"; para(VW / 2 - 110, VH - 62, 220, 42, 8); g.fill(); g.strokeStyle = "#ff3d7f"; g.lineWidth = 2; g.stroke();
+      g.fillStyle = "rgba(10,6,20,.8)"; para(VW / 2 - 110, VH - 62, 220, 42, 8); g.fill(); g.strokeStyle = "#ffc21a"; g.lineWidth = 2; g.stroke();
       tx(Math.round(Math.abs(cv.v) * .36) + " KM/H", VW / 2 - 98, VH - 30, 24, "#fff");
       g.fillStyle = "rgba(255,255,255,.2)"; g.fillRect(VW / 2 + 30, VH - 48, 70, 8); g.fillStyle = cv.hp > cv.mx * .35 ? "#2ee86b" : "#ff3030"; g.fillRect(VW / 2 + 30, VH - 48, 70 * clamp(cv.hp / cv.mx, 0, 1), 8);
     }
@@ -1874,7 +2214,7 @@ const Loadout = {
     $("#btnGo").textContent = this.from === "room" ? "OK" : t("play");
     if (this.tab === "wear") h = this.wear(); else if (this.tab === "char") h = CHARS.map((c, i) => this.opt(i, P.char, '<img alt="" src="' + portrait(i) + '">', c.n, c.d + " · " + c.hp + " HP")).join("");
     else if (this.tab === "weapon") h = WEAPONS.map((w, i) => this.opt(i, P.weapon, '<img class="gi" alt="" src="' + gunIcon(i) + '">', w.n, "DPS " + Math.round(w.dmg * w.pel / w.cd) + " · " + Math.round(w.spd * w.life) + " px")).join("");
-    else if (this.tab === "map") h = MAPS.map((m, i) => this.opt(i, P.map, '<span class="sw" style="background:linear-gradient(135deg,' + m.base + "," + m.alt + ')"></span>', m.n, tr(m.night ? "Lannwit" : m.edge ? "Bò dlo" : "Jou"))).join("");
+    else if (this.tab === "map") h = MAPS.map((m, i) => this.opt(i, P.map, '<span class="sw" style="background:linear-gradient(135deg,' + m.base + "," + m.alt + ')"></span>', m.n, tr(m.indoor ? "Andedan" : m.night ? "Lannwit" : m.edge ? "Bò dlo" : "Jou"))).join("");
     else h = MODES.map((m, i) => this.opt(i, P.mode, '<span class="sw" style="display:grid;place-items:center;font-size:22px">' + m.i + "</span>", m.n, m.d)).join("");
     $("#tb").innerHTML = h; this.preview();
   },
@@ -2097,6 +2437,7 @@ Store.load();
 UI.init();
 Game.init();
 Loadout.init();
+Ctl.init();
 Screens.init();
 applyLang();
 UI.show("home");
